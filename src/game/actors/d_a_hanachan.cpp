@@ -76,37 +76,20 @@ enum daHanachan_c_AssetId {
 #include "SpawnInfo.h"
 #include "CLPS.h"
 
-/* The file-scope resource handles. The model five use the plain SharedFilePtr
- * pair (ModelFile::ModelFile / ModelFile::~ModelFile), the animation twenty-five use
- * AnimFile::AnimFile / AnimFile::~AnimFile, and the texture
- * sequence five use TexSeqFile::TexSeqFile /
- * TexSeqFile::~TexSeqFile. */
-struct HanachanModelFilePtr : SharedFilePtr {
-    HanachanModelFilePtr(u32 fileID);
-    ~HanachanModelFilePtr();
-};
-struct HanachanAnimationFileHandle : SharedFilePtr {
-    HanachanAnimationFileHandle(u32 fileID);
-    ~HanachanAnimationFileHandle();
-};
-struct HanachanTextureSeqFileHandle : SharedFilePtr {
-    HanachanTextureSeqFileHandle(u32 fileID);
-    ~HanachanTextureSeqFileHandle();
-};
 extern daHanachan_c::State data_ov034_02114538[];
 
 extern "C" {
-extern SharedFilePtr *const data_ov034_02113888[];
-extern SharedFilePtr *const data_ov034_0211389c[];
-extern SharedFilePtr *const data_ov034_02113860[];
+extern AnimFile *const data_ov034_02113888[];
+extern AnimFile *const data_ov034_0211389c[];
+extern AnimFile *const data_ov034_02113860[];
 extern int Math_Function_0203b14c(void *base, int a, int b, int c, int d);
 extern const int data_ov034_021138c4[];
 extern const short data_ov034_02113820[];
-extern SharedFilePtr *const data_ov034_021138b0[];
+extern AnimFile *const data_ov034_021138b0[];
 extern int data_ov034_02114488[];
-extern SharedFilePtr *const data_ov034_02113838[];
-extern SharedFilePtr *const data_ov034_0211384c[];
-extern SharedFilePtr *const data_ov034_02113874[];
+extern ModelFile *const data_ov034_02113838[];
+extern TexSeqFile *const data_ov034_0211384c[];
+extern AnimFile *const data_ov034_02113874[];
 extern int func_ov002_020c51d0(void *, void *);
 extern unsigned char data_ov034_0211433c[];
 extern const s32 data_ov034_021138d8[];
@@ -783,7 +766,7 @@ int daHanachan_c::Render() {
  * stomp bounce, then moves the body, its cylinders and, while mDriveCamera is
  * set, the camera. */
 int daHanachan_c::Behavior() {
-    SharedFilePtr *animFile;
+    AnimFile *animFile;
     s32 i;
     Vector3 head;
     Vector3 part;
@@ -826,7 +809,7 @@ int daHanachan_c::Behavior() {
     }
 
     animFile = data_ov034_021138b0[0];
-    if (mAnmModels[0].file == ((SharedFilePtr *)animFile)->filePtr &&
+    if (mAnmModels[0].file == animFile->filePtr &&
         (((u32)mAnmModels[0].currFrame << 4) >> 16) == 0xf) {
         func_0201267c(0x11e, &mCamSpacePos);
     }
@@ -881,7 +864,7 @@ int daHanachan_c::Behavior() {
     mdCc_cs1[0].pos = head;
     mdCc_cs2[0].pos = head;
 
-    if (mAnmModels[0].file != ((SharedFilePtr *)animFile)->filePtr) {
+    if (mAnmModels[0].file != animFile->filePtr) {
         u32 n = (u8)(4 - mHealth);
         if (n < 3) {
             part = mSegmentPos[0];
@@ -956,9 +939,9 @@ int daHanachan_c::InitResources() {
     char *texRow;
     dCcAcPos_c *cyl1;
     dCcAcPos_c *cyl2;
-    SharedFilePtr *modelFile;
-    SharedFilePtr *animFile;
-    SharedFilePtr *texFile;
+    ModelFile *modelFile;
+    AnimFile *animFile;
+    TexSeqFile *texFile;
     s32 prev;
     s32 radius;
     s32 one;
@@ -1100,81 +1083,77 @@ SpawnInfo<daHanachan_c> g_profile_HANACHAN = {daHanachan_c_classInit,
                                               0x01000000,
                                               0x01000000};
 
-HanachanModelFilePtr gHanachanHeadModelFile(ASSET_HANACHAN_HEAD_BMD);
-HanachanModelFilePtr gHanachanBody01ModelFile(ASSET_HANACHAN_BODY01_BMD);
-HanachanModelFilePtr gHanachanBody02ModelFile(ASSET_HANACHAN_BODY02_BMD);
-HanachanModelFilePtr gHanachanBody03ModelFile(ASSET_HANACHAN_BODY03_BMD);
-HanachanModelFilePtr gHanachanBody04ModelFile(ASSET_HANACHAN_BODY04_BMD);
-HanachanAnimationFileHandle gHanachanHeadWalkAnimationFile(ASSET_HANACHAN_HEAD_WALK_BCA);
-HanachanAnimationFileHandle gHanachanBody01WalkAnimationFile(ASSET_HANACHAN_BODY01_WALK_BCA);
-HanachanAnimationFileHandle gHanachanBody02WalkAnimationFile(ASSET_HANACHAN_BODY02_WALK_BCA);
-HanachanAnimationFileHandle gHanachanBody03WalkAnimationFile(ASSET_HANACHAN_BODY03_WALK_BCA);
-HanachanAnimationFileHandle gHanachanBody04WalkAnimationFile(ASSET_HANACHAN_BODY04_WALK_BCA);
-HanachanAnimationFileHandle gHanachanHeadWalkStartAnimationFile(ASSET_HANACHAN_HEAD_WALK_START_BCA);
-HanachanAnimationFileHandle
-    gHanachanBody01WalkStartAnimationFile(ASSET_HANACHAN_BODY01_WALK_START_BCA);
-HanachanAnimationFileHandle
-    gHanachanBody02WalkStartAnimationFile(ASSET_HANACHAN_BODY02_WALK_START_BCA);
-HanachanAnimationFileHandle
-    gHanachanBody03WalkStartAnimationFile(ASSET_HANACHAN_BODY03_WALK_START_BCA);
-HanachanAnimationFileHandle
-    gHanachanBody04WalkStartAnimationFile(ASSET_HANACHAN_BODY04_WALK_START_BCA);
-HanachanAnimationFileHandle gHanachanHeadWalkEndAnimationFile(ASSET_HANACHAN_HEAD_WALK_END_BCA);
-HanachanAnimationFileHandle gHanachanBody01WalkEndAnimationFile(ASSET_HANACHAN_BODY01_WALK_END_BCA);
-HanachanAnimationFileHandle gHanachanBody02WalkEndAnimationFile(ASSET_HANACHAN_BODY02_WALK_END_BCA);
-HanachanAnimationFileHandle gHanachanBody03WalkEndAnimationFile(ASSET_HANACHAN_BODY03_WALK_END_BCA);
-HanachanAnimationFileHandle gHanachanBody04WalkEndAnimationFile(ASSET_HANACHAN_BODY04_WALK_END_BCA);
-HanachanAnimationFileHandle gHanachanHeadWaitAnimationFile(ASSET_HANACHAN_HEAD_WAIT_BCA);
-HanachanAnimationFileHandle gHanachanBody01WaitAnimationFile(ASSET_HANACHAN_BODY01_WAIT_BCA);
-HanachanAnimationFileHandle gHanachanBody02WaitAnimationFile(ASSET_HANACHAN_BODY02_WAIT_BCA);
-HanachanAnimationFileHandle gHanachanBody03WaitAnimationFile(ASSET_HANACHAN_BODY03_WAIT_BCA);
-HanachanAnimationFileHandle gHanachanBody04WaitAnimationFile(ASSET_HANACHAN_BODY04_WAIT_BCA);
-HanachanAnimationFileHandle gHanachanHeadDamageAnimationFile(ASSET_HANACHAN_HEAD_DAMAGE_BCA);
-HanachanAnimationFileHandle gHanachanBody01DamageAnimationFile(ASSET_HANACHAN_BODY01_DAMAGE_BCA);
-HanachanAnimationFileHandle gHanachanBody02DamageAnimationFile(ASSET_HANACHAN_BODY02_DAMAGE_BCA);
-HanachanAnimationFileHandle gHanachanBody03DamageAnimationFile(ASSET_HANACHAN_BODY03_DAMAGE_BCA);
-HanachanAnimationFileHandle gHanachanBody04DamageAnimationFile(ASSET_HANACHAN_BODY04_DAMAGE_BCA);
-HanachanTextureSeqFileHandle gHanachanHeadTextureSequenceFile(ASSET_HANACHAN_HEAD_BTP);
-HanachanTextureSeqFileHandle gHanachanBody01TextureSequenceFile(ASSET_HANACHAN_BODY01_BTP);
-HanachanTextureSeqFileHandle gHanachanBody02TextureSequenceFile(ASSET_HANACHAN_BODY02_BTP);
-HanachanTextureSeqFileHandle gHanachanBody03TextureSequenceFile(ASSET_HANACHAN_BODY03_BTP);
-HanachanTextureSeqFileHandle gHanachanBody04TextureSequenceFile(ASSET_HANACHAN_BODY04_BTP);
+ModelFile gHanachanHeadModelFile(ASSET_HANACHAN_HEAD_BMD);
+ModelFile gHanachanBody01ModelFile(ASSET_HANACHAN_BODY01_BMD);
+ModelFile gHanachanBody02ModelFile(ASSET_HANACHAN_BODY02_BMD);
+ModelFile gHanachanBody03ModelFile(ASSET_HANACHAN_BODY03_BMD);
+ModelFile gHanachanBody04ModelFile(ASSET_HANACHAN_BODY04_BMD);
+AnimFile gHanachanHeadWalkAnimationFile(ASSET_HANACHAN_HEAD_WALK_BCA);
+AnimFile gHanachanBody01WalkAnimationFile(ASSET_HANACHAN_BODY01_WALK_BCA);
+AnimFile gHanachanBody02WalkAnimationFile(ASSET_HANACHAN_BODY02_WALK_BCA);
+AnimFile gHanachanBody03WalkAnimationFile(ASSET_HANACHAN_BODY03_WALK_BCA);
+AnimFile gHanachanBody04WalkAnimationFile(ASSET_HANACHAN_BODY04_WALK_BCA);
+AnimFile gHanachanHeadWalkStartAnimationFile(ASSET_HANACHAN_HEAD_WALK_START_BCA);
+AnimFile gHanachanBody01WalkStartAnimationFile(ASSET_HANACHAN_BODY01_WALK_START_BCA);
+AnimFile gHanachanBody02WalkStartAnimationFile(ASSET_HANACHAN_BODY02_WALK_START_BCA);
+AnimFile gHanachanBody03WalkStartAnimationFile(ASSET_HANACHAN_BODY03_WALK_START_BCA);
+AnimFile gHanachanBody04WalkStartAnimationFile(ASSET_HANACHAN_BODY04_WALK_START_BCA);
+AnimFile gHanachanHeadWalkEndAnimationFile(ASSET_HANACHAN_HEAD_WALK_END_BCA);
+AnimFile gHanachanBody01WalkEndAnimationFile(ASSET_HANACHAN_BODY01_WALK_END_BCA);
+AnimFile gHanachanBody02WalkEndAnimationFile(ASSET_HANACHAN_BODY02_WALK_END_BCA);
+AnimFile gHanachanBody03WalkEndAnimationFile(ASSET_HANACHAN_BODY03_WALK_END_BCA);
+AnimFile gHanachanBody04WalkEndAnimationFile(ASSET_HANACHAN_BODY04_WALK_END_BCA);
+AnimFile gHanachanHeadWaitAnimationFile(ASSET_HANACHAN_HEAD_WAIT_BCA);
+AnimFile gHanachanBody01WaitAnimationFile(ASSET_HANACHAN_BODY01_WAIT_BCA);
+AnimFile gHanachanBody02WaitAnimationFile(ASSET_HANACHAN_BODY02_WAIT_BCA);
+AnimFile gHanachanBody03WaitAnimationFile(ASSET_HANACHAN_BODY03_WAIT_BCA);
+AnimFile gHanachanBody04WaitAnimationFile(ASSET_HANACHAN_BODY04_WAIT_BCA);
+AnimFile gHanachanHeadDamageAnimationFile(ASSET_HANACHAN_HEAD_DAMAGE_BCA);
+AnimFile gHanachanBody01DamageAnimationFile(ASSET_HANACHAN_BODY01_DAMAGE_BCA);
+AnimFile gHanachanBody02DamageAnimationFile(ASSET_HANACHAN_BODY02_DAMAGE_BCA);
+AnimFile gHanachanBody03DamageAnimationFile(ASSET_HANACHAN_BODY03_DAMAGE_BCA);
+AnimFile gHanachanBody04DamageAnimationFile(ASSET_HANACHAN_BODY04_DAMAGE_BCA);
+TexSeqFile gHanachanHeadTextureSequenceFile(ASSET_HANACHAN_HEAD_BTP);
+TexSeqFile gHanachanBody01TextureSequenceFile(ASSET_HANACHAN_BODY01_BTP);
+TexSeqFile gHanachanBody02TextureSequenceFile(ASSET_HANACHAN_BODY02_BTP);
+TexSeqFile gHanachanBody03TextureSequenceFile(ASSET_HANACHAN_BODY03_BTP);
+TexSeqFile gHanachanBody04TextureSequenceFile(ASSET_HANACHAN_BODY04_BTP);
 
 /* Tables the body-segment code indexes by part: talk message ids, particle
  * ids, the model/texture-sequence/animation handles, segment spacing and clip
  * radius. */
 const short data_ov034_02113820[4] = {0x00c6, 0x00c7, 0x00c8, 0x00c9};
 const u32 data_ov034_02113828[4] = {0x6a, 0x6b, 0x6c, 0};
-SharedFilePtr *const data_ov034_02113838[5] = {
+ModelFile *const data_ov034_02113838[5] = {
     &gHanachanHeadModelFile,   &gHanachanBody01ModelFile, &gHanachanBody02ModelFile,
     &gHanachanBody03ModelFile, &gHanachanBody04ModelFile,
 };
-SharedFilePtr *const data_ov034_0211384c[5] = {
+TexSeqFile *const data_ov034_0211384c[5] = {
     &gHanachanHeadTextureSequenceFile,   &gHanachanBody01TextureSequenceFile,
     &gHanachanBody02TextureSequenceFile, &gHanachanBody03TextureSequenceFile,
     &gHanachanBody04TextureSequenceFile,
 };
-SharedFilePtr *const data_ov034_02113860[5] = {
+AnimFile *const data_ov034_02113860[5] = {
     &gHanachanHeadWaitAnimationFile,   &gHanachanBody01WaitAnimationFile,
     &gHanachanBody02WaitAnimationFile, &gHanachanBody03WaitAnimationFile,
     &gHanachanBody04WaitAnimationFile,
 };
-SharedFilePtr *const data_ov034_02113874[5] = {
+AnimFile *const data_ov034_02113874[5] = {
     &gHanachanHeadWalkAnimationFile,   &gHanachanBody01WalkAnimationFile,
     &gHanachanBody02WalkAnimationFile, &gHanachanBody03WalkAnimationFile,
     &gHanachanBody04WalkAnimationFile,
 };
-SharedFilePtr *const data_ov034_02113888[5] = {
+AnimFile *const data_ov034_02113888[5] = {
     &gHanachanHeadWalkStartAnimationFile,   &gHanachanBody01WalkStartAnimationFile,
     &gHanachanBody02WalkStartAnimationFile, &gHanachanBody03WalkStartAnimationFile,
     &gHanachanBody04WalkStartAnimationFile,
 };
-SharedFilePtr *const data_ov034_0211389c[5] = {
+AnimFile *const data_ov034_0211389c[5] = {
     &gHanachanHeadWalkEndAnimationFile,   &gHanachanBody01WalkEndAnimationFile,
     &gHanachanBody02WalkEndAnimationFile, &gHanachanBody03WalkEndAnimationFile,
     &gHanachanBody04WalkEndAnimationFile,
 };
-SharedFilePtr *const data_ov034_021138b0[5] = {
+AnimFile *const data_ov034_021138b0[5] = {
     &gHanachanHeadDamageAnimationFile,   &gHanachanBody01DamageAnimationFile,
     &gHanachanBody02DamageAnimationFile, &gHanachanBody03DamageAnimationFile,
     &gHanachanBody04DamageAnimationFile,

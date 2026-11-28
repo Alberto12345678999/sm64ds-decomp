@@ -3935,7 +3935,6 @@ int dScStage_c::CanPause() {
  */
 
 void dScStage_c::OnPendingDestroy() {
-    this;
 }
 
 void func_020391f0(void);
@@ -4835,7 +4834,7 @@ void LoadFont3D(void);
 extern "C" {
 void SetBg0Offset(int a, int b);
 u32 LoadCompressedFileAt(int fileID, void *target);
-int LoadFileAt(int handle, int dest);
+int LoadFileAt(int handle, void *dest);
 void SetSubBg0Offset(int a, int b);
 void SetSubBg1Offset(int a, int b);
 void SetSubBg2Offset(int a, int b);
@@ -4869,7 +4868,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         } else {
             LoadCompressedFileAt(0xa00f, G2_GetBG2CharPtr());
         }
-        LoadFileAt(0x980b, HW_BG_PLTT);
+        LoadFileAt(0x980b, (void *)HW_BG_PLTT);
         screenMap = (char *)G2_GetBG2ScrPtr();
         LoadCompressedFileAt(0x9808, screenMap);
         LoadCompressedFileAt(0x9809, screenMap + 0x800);
@@ -4895,11 +4894,11 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
                               GX_BG_CHARBASE_0x00000);
 
         LoadCompressedFileAt(ASSET_D_2D_OP_BG_CL01_NCG_BIN, G2S_GetBG0CharPtr());
-        LoadFileAt(ASSET_D_2D_OP_BG_CL_NCL_BIN, HW_DB_BG_PLTT);
+        LoadFileAt(ASSET_D_2D_OP_BG_CL_NCL_BIN, (void *)HW_DB_BG_PLTT);
         LoadCompressedFileAt(ASSET_D_2D_OP_BG_CL02_NSC_BIN, G2S_GetBG0ScrPtr());
         LoadCompressedFileAt(ASSET_D_2D_OP_BG_CL01_NSC_BIN, G2S_GetBG1ScrPtr());
         LoadCompressedFileAt(ASSET_D_2D_OP_OBJ_CL_NCG_BIN, G2S_GetOBJCharPtr());
-        LoadFileAt(ASSET_D_2D_OP_OBJ_CL_NCL_BIN, HW_DB_OBJ_PLTT);
+        LoadFileAt(ASSET_D_2D_OP_OBJ_CL_NCL_BIN, (void *)HW_DB_OBJ_PLTT);
         {
             char *clearScreenMap = (char *)G2S_GetBG2ScrPtr();
             volatile u16 fillTile = 0x10d0;
@@ -4937,7 +4936,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         LoadCompressedFileAt(0xa00d, G2S_GetBG0CharPtr());
     }
 
-    LoadFileAt(0x9807, HW_DB_BG_PLTT);
+    LoadFileAt(0x9807, (void *)HW_DB_BG_PLTT);
     screenMap = (char *)G2S_GetBG1ScrPtr();
     LoadCompressedFileAt(0x9804, screenMap + 0x800);
     LoadCompressedFileAt(0x9803, screenMap + 0x1000);
@@ -4978,7 +4977,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         } else {
             LoadCompressedFileAt(0xa00f, G2_GetBG2CharPtr());
         }
-        LoadFileAt(0x980b, HW_BG_PLTT);
+        LoadFileAt(0x980b, (void *)HW_BG_PLTT);
         LoadCompressedFileAt(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
                              (char *)G2_GetBG2ScrPtr() + 0x1800);
         LoadCompressedFileAt(0x9801, screenMap + 0x2800);
@@ -5097,8 +5096,6 @@ dScStage_c *dScStage_c_classInit() {
     return new dScStage_c();
 }
 
-struct StarModelFilePtr;
-
 extern "C" {
 /* The decimal divisors RenderNumber uses, the stage OAM/camera tables and the
    twelve-overlay pointer record, the six VS star spawn orders, and the stage
@@ -5132,31 +5129,31 @@ extern const u8 data_020755bc[308] = {
     0xa4, 0x01, 0xb3, 0x01,
 };
 /* The twelve overlay model files every stage loads and releases. */
-extern SharedFilePtr gCoinYellowPoly4ModelFile;
-extern SharedFilePtr gCoinYellowPoly32ModelFile;
-extern SharedFilePtr gCoinRedPoly4ModelFile;
-extern SharedFilePtr gCoinRedPoly32ModelFile;
-extern SharedFilePtr data_ov002_0210da40;
-extern SharedFilePtr data_ov002_0210d9a0;
-extern SharedFilePtr data_ov002_0210d9c0;
-extern SharedFilePtr data_ov002_0210e7d8;
-extern SharedFilePtr data_ov002_0210e3a0;
-extern SharedFilePtr gPowerStarModelFile;
-extern StarModelFilePtr gTransparentStarModelFile;
-extern SharedFilePtr data_ov002_0210d9a8;
+extern ModelFile gCoinYellowPoly4ModelFile;
+extern ModelFile gCoinYellowPoly32ModelFile;
+extern ModelFile gCoinRedPoly4ModelFile;
+extern ModelFile gCoinRedPoly32ModelFile;
+extern ModelFile data_ov002_0210da40;
+extern ModelFile data_ov002_0210d9a0;
+extern ModelFile data_ov002_0210d9c0;
+extern ModelFile data_ov002_0210e7d8;
+extern ModelFile data_ov002_0210e3a0;
+extern ModelFile gPowerStarModelFile;
+extern ModelFile gTransparentStarModelFile;
+extern ModelFile data_ov002_0210d9a8;
 extern SharedFilePtr *const data_020756f0[12] = {
-    &gCoinYellowPoly4ModelFile,
-    &gCoinYellowPoly32ModelFile,
-    &gCoinRedPoly4ModelFile,
-    &gCoinRedPoly32ModelFile,
-    &data_ov002_0210da40,
-    &data_ov002_0210d9a0,
-    &data_ov002_0210d9c0,
-    &data_ov002_0210e7d8,
-    &data_ov002_0210e3a0,
-    &gPowerStarModelFile,
-    (SharedFilePtr *)&gTransparentStarModelFile,
-    &data_ov002_0210d9a8,
+    &gCoinYellowPoly4ModelFile,  // 0x8006
+    &gCoinYellowPoly32ModelFile, // 0x8005
+    &gCoinRedPoly4ModelFile,     // 0x8008
+    &gCoinRedPoly32ModelFile,    // 0x8007
+    &data_ov002_0210da40,        // 0x8011
+    &data_ov002_0210d9a0,        // 0x8010
+    &data_ov002_0210d9c0,        // 0x8014
+    &data_ov002_0210e7d8,        // 0x80c1
+    &data_ov002_0210e3a0,        // 0x80c0
+    &gPowerStarModelFile,        // 0x8015
+    &gTransparentStarModelFile,  // 0x8017
+    &data_ov002_0210d9a8,        // 0x8009
 };
 extern const char VS_STAR_SPAWN_ORDERS[6][12] = {
     {0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 3, 2, 4, 0, 0, 0, 0, 0, 0, 0},

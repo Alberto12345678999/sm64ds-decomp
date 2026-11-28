@@ -121,55 +121,30 @@ extern CLPS_Block data_ov015_021135d4;
 extern const int data_ov079_021275dc[2] = {0x00003000, 0x00002000};
 extern const int data_ov079_021275e4[2] = {0x00028000, 0x00046000};
 
-/* File-scope resource handles: each ctor/dtor pair is a ROM SharedFilePtr
-   handle class (ModelFile::ModelFile/~ModelFile for the two BMDs,
-   TexSeqFile::TexSeqFile/~TexSeqFile for the king's face BTP,
-   AnimFile::AnimFile/~AnimFile for the eleven BCAs, ClsnFile::ClsnFile/
-   ClsnFile::~ClsnFile for the two KCLs), spelled through
-   declared-only subclasses so the static initializer names the real
-   entry points. */
-struct BtnModelFilePtr : SharedFilePtr {
-    BtnModelFilePtr(u32 fileID);
-    ~BtnModelFilePtr();
-};
-struct BtnTextureSeqFileHandle : SharedFilePtr {
-    BtnTextureSeqFileHandle(u32 fileID);
-    ~BtnTextureSeqFileHandle();
-};
-struct BtnAnimationFileHandle : SharedFilePtr {
-    BtnAnimationFileHandle(u32 fileID);
-    ~BtnAnimationFileHandle();
-};
-struct BtnCollisionFilePtr : SharedFilePtr {
-    BtnCollisionFilePtr(u32 fileID);
-    ~BtnCollisionFilePtr();
-};
-
-BtnModelFilePtr data_ov079_02128170(ASSET_BATTAN_BMD);              /* the plain Whomp's BMD */
-BtnModelFilePtr data_ov079_02128168(ASSET_BATTAN_KING_BMD);         /* the king's BMD */
-BtnTextureSeqFileHandle data_ov079_02128178(ASSET_BATTAN_KING_BTP); /* the king's face BTP */
-BtnAnimationFileHandle
-    gBattanAttack01AnimationFile(ASSET_BATTAN_ATTACK01_BCA); /* the plain Whomp's BCAs */
-BtnAnimationFileHandle gBattanAttack02AnimationFile(ASSET_BATTAN_ATTACK02_BCA);
-BtnAnimationFileHandle gBattanRecoverAnimationFile(ASSET_BATTAN_RECOVER_BCA);
-BtnAnimationFileHandle gBattanWalkAnimationFile(ASSET_BATTAN_WALK_BCA);
-BtnAnimationFileHandle gBattanWalkstartAnimationFile(ASSET_BATTAN_WALKSTART_BCA);
-BtnAnimationFileHandle
-    gBattanKingAttack01AnimationFile(ASSET_BATTAN_KING_ATTACK01_BCA); /* the king's BCAs */
-BtnAnimationFileHandle gBattanKingAttack02AnimationFile(ASSET_BATTAN_KING_ATTACK02_BCA);
-BtnAnimationFileHandle gBattanKingRecoverAnimationFile(ASSET_BATTAN_KING_RECOVER_BCA);
-BtnAnimationFileHandle gBattanKingWalkAnimationFile(ASSET_BATTAN_KING_WALK_BCA);
-BtnAnimationFileHandle gBattanKingWalkstartAnimationFile(ASSET_BATTAN_KING_WALKSTART_BCA);
-BtnAnimationFileHandle data_ov079_021281b0(ASSET_BATTAN_KING_DAMAGE_BCA);
-BtnCollisionFilePtr gBattanCollisionFile(ASSET_BATTAN_KCL);          /* the plain Whomp's KCL */
-BtnCollisionFilePtr gBattanKingCollisionFile(ASSET_BATTAN_KING_KCL); /* the king's KCL */
+/* File-scope resource handles, constructed by the static initializer. */
+ModelFile data_ov079_02128170(ASSET_BATTAN_BMD);                  /* the plain Whomp's BMD */
+ModelFile data_ov079_02128168(ASSET_BATTAN_KING_BMD);             /* the king's BMD */
+TexSeqFile data_ov079_02128178(ASSET_BATTAN_KING_BTP);            /* the king's face BTP */
+AnimFile gBattanAttack01AnimationFile(ASSET_BATTAN_ATTACK01_BCA); /* the plain Whomp's BCAs */
+AnimFile gBattanAttack02AnimationFile(ASSET_BATTAN_ATTACK02_BCA);
+AnimFile gBattanRecoverAnimationFile(ASSET_BATTAN_RECOVER_BCA);
+AnimFile gBattanWalkAnimationFile(ASSET_BATTAN_WALK_BCA);
+AnimFile gBattanWalkstartAnimationFile(ASSET_BATTAN_WALKSTART_BCA);
+AnimFile gBattanKingAttack01AnimationFile(ASSET_BATTAN_KING_ATTACK01_BCA); /* the king's BCAs */
+AnimFile gBattanKingAttack02AnimationFile(ASSET_BATTAN_KING_ATTACK02_BCA);
+AnimFile gBattanKingRecoverAnimationFile(ASSET_BATTAN_KING_RECOVER_BCA);
+AnimFile gBattanKingWalkAnimationFile(ASSET_BATTAN_KING_WALK_BCA);
+AnimFile gBattanKingWalkstartAnimationFile(ASSET_BATTAN_KING_WALKSTART_BCA);
+AnimFile data_ov079_021281b0(ASSET_BATTAN_KING_DAMAGE_BCA);
+ClsnFile gBattanCollisionFile(ASSET_BATTAN_KCL);          /* the plain Whomp's KCL */
+ClsnFile gBattanKingCollisionFile(ASSET_BATTAN_KING_KCL); /* the king's KCL */
 
 /* Plain Whomp animation handles, then the king's six. */
-extern SharedFilePtr *const data_ov079_021275ec[5] = {
+extern AnimFile *const data_ov079_021275ec[5] = {
     &gBattanAttack01AnimationFile, &gBattanAttack02AnimationFile,  &gBattanRecoverAnimationFile,
     &gBattanWalkAnimationFile,     &gBattanWalkstartAnimationFile,
 };
-extern SharedFilePtr *const data_ov079_02127600[6] = {
+extern AnimFile *const data_ov079_02127600[6] = {
     &gBattanKingAttack01AnimationFile,  &gBattanKingAttack02AnimationFile,
     &gBattanKingRecoverAnimationFile,   &gBattanKingWalkAnimationFile,
     &gBattanKingWalkstartAnimationFile, &data_ov079_021281b0,
@@ -182,7 +157,7 @@ CLPS_Block data_ov079_02127ba0 = {
     0x0001,
     {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
-SharedFilePtr *data_ov079_02127bf0[2] = {
+ClsnFile *data_ov079_02127bf0[2] = {
     &gBattanCollisionFile,
     &gBattanKingCollisionFile,
 };
@@ -566,7 +541,7 @@ void daBtn_c::UpdateWalking() {
     int king; /* an int copy of idx: indexing data_ov079_021275dc by the u8 changes the code */
     u8 idx;
     unsigned int q;
-    void *walk;
+    AnimFile *walk;
     BCA_File *cur;
     void *want;
     int lim;
@@ -575,7 +550,7 @@ void daBtn_c::UpdateWalking() {
     q = mAnmModel.currFrame;
     walk = data_ov079_021275ec[((int)idx * 5) + 3];
     cur = mAnmModel.file;
-    want = ((SharedFilePtr *)walk)->filePtr;
+    want = walk->filePtr;
     frame = (unsigned short)(q >> 12);
 
     if (cur != want) {
@@ -682,7 +657,7 @@ void daBtn_c::UpdateKingWalking() {
         s16 t;
         void *anim;
         int five;
-        SharedFilePtr *const *tab;
+        AnimFile *const *tab;
         dExtAnmModel_c *ma;
 
         Sound::StopLoadedMusic_Layer3();
@@ -726,7 +701,7 @@ void daBtn_c::func_ov079_02125504() {
     {
         unsigned int q;
         u8 i;
-        SharedFilePtr *e;
+        AnimFile *e;
         BCA_File *cur;
         void *want;
         i = mIsKing;

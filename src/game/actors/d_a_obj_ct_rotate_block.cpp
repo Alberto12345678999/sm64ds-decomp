@@ -38,11 +38,7 @@ enum daObjCtRotateBlock_c_AssetId {
     ASSET_CT_MECHA_OBJ02A_BMD = 0x05bb
 };
 
-/* decl_common.h spells this as a non-const void *[], which cannot be this .rodata. */
-#define data_ov065_0211c0a8 data_ov065_0211c0a8_decl
 #include "decl_common.h"
-#undef data_ov065_0211c0a8
-extern void *const data_ov065_0211c0a8[2];
 u8 sTTCRotatingSolidInitialDelays[4] = {
     120,
     40,
@@ -67,28 +63,11 @@ s16 data_ov065_0211cfa8[2] = {
 /* One record per mVariant: the base model's and the collision mesh's file
  * handles, and the CLPS block SetFile gets with that mesh. */
 struct CtRotateBlockFiles {
-    SharedFilePtr *model;
-    SharedFilePtr *collision;
+    ModelFile *model;
+    ClsnFile *collision;
     CLPS_Block *clps;
 };
 extern CtRotateBlockFiles data_ov065_0211cfd0[2];
-
-/* File-scope objects at the end of this file construct the six resource
- * handles (model files 0x5b6/0x5b9/0x5b8/0x5bb, collision files 0x5b7/
- * 0x5ba). mwcc emits __sinit_d_a_obj_ct_rotate_block.cpp from those
- * definitions. The wrapper names are local; the handle constructors and
- * destructors are the ROM resource-family functions, aliased in the
- * manifest. Nothing in this TU names the handles directly; the variant
- * records above point at them. */
-struct RotateBlockModelFile : SharedFilePtr {
-    RotateBlockModelFile(u32 fileID);
-    ~RotateBlockModelFile();
-};
-
-struct RotateBlockCollisionFilePtr : SharedFilePtr {
-    RotateBlockCollisionFilePtr(u32 fileID);
-    ~RotateBlockCollisionFilePtr();
-};
 
 extern u8 data_0209f2c0;
 
@@ -145,7 +124,7 @@ void daObjCtRotateBlock_c::UpdateModel() {
 int daObjCtRotateBlock_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    ((SharedFilePtr *)data_ov065_0211c0a8[mVariant])->Release();
+    data_ov065_0211c0a8[mVariant]->Release();
     data_ov065_0211cfd0[mVariant].model->Release();
     data_ov065_0211cfd0[mVariant].collision->Release();
     return 1;
@@ -222,8 +201,7 @@ int daObjCtRotateBlock_c::InitResources() {
     }
 
     {
-        BMD_File *bmd =
-            dExtSimpleModel_c::LoadFile(*(SharedFilePtr *)data_ov065_0211c0a8[mVariant]);
+        BMD_File *bmd = dExtSimpleModel_c::LoadFile(*data_ov065_0211c0a8[mVariant]);
         mRotatingModel.SetFile(bmd, 1, -1);
     }
 
@@ -296,15 +274,18 @@ daObjCtRotateBlock_c *daObjCtRotateBlock_c_classInit_CT_MECHA01() {
     return new daObjCtRotateBlock_c();
 }
 
-/* Static-init globals (was the handwritten __sinit_ov065_0211c660 shard).
- * Definition order is the retail initializer's construction order. */
-RotateBlockModelFile gCtMechaObj01ModelFile(ASSET_CT_MECHA_OBJ01_BMD);
-RotateBlockModelFile gCtMechaObj02ModelFile(ASSET_CT_MECHA_OBJ02_BMD);
-RotateBlockModelFile gCtMechaObj01aModelFile(ASSET_CT_MECHA_OBJ01A_BMD);
-RotateBlockModelFile gCtMechaObj02aModelFile(ASSET_CT_MECHA_OBJ02A_BMD);
-RotateBlockCollisionFilePtr gCtMechaObj01CollisionFile(ASSET_CT_MECHA_OBJ01_KCL);
-RotateBlockCollisionFilePtr gCtMechaObj02CollisionFile(ASSET_CT_MECHA_OBJ02_KCL);
-extern void *const data_ov065_0211c0a8[2] = {
+/* The six resource handles (model files 0x5b6/0x5b9/0x5b8/0x5bb, collision
+ * files 0x5b7/0x5ba), in the retail initializer's construction order: mwcc
+ * emits __sinit_d_a_obj_ct_rotate_block.cpp from these definitions. No
+ * function names them directly; the variant records and the table below
+ * point at them. */
+ModelFile gCtMechaObj01ModelFile(ASSET_CT_MECHA_OBJ01_BMD);
+ModelFile gCtMechaObj02ModelFile(ASSET_CT_MECHA_OBJ02_BMD);
+ModelFile gCtMechaObj01aModelFile(ASSET_CT_MECHA_OBJ01A_BMD);
+ModelFile gCtMechaObj02aModelFile(ASSET_CT_MECHA_OBJ02A_BMD);
+ClsnFile gCtMechaObj01CollisionFile(ASSET_CT_MECHA_OBJ01_KCL);
+ClsnFile gCtMechaObj02CollisionFile(ASSET_CT_MECHA_OBJ02_KCL);
+extern ModelFile *const data_ov065_0211c0a8[2] = {
     &gCtMechaObj01aModelFile,
     &gCtMechaObj02aModelFile,
 };

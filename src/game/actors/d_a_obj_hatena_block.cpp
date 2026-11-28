@@ -166,17 +166,18 @@ extern unsigned char gGameMode;
 extern dCamera_c *gCamera;
 extern char data_020a0edc[];
 
-extern SharedFilePtr data_ov002_0210d9a0;
-extern SharedFilePtr data_ov002_0210d9c0;
-extern SharedFilePtr gOneUpMushroomModelFile;
-extern SharedFilePtr gBombheiModelFile;
 /* The ov002 model-file handles (src/ov002_handles.cpp defines all of them). */
-extern SharedFilePtr gShellGreenModelFile;
-extern SharedFilePtr gScaleUpKinokoModelFile;
-extern SharedFilePtr data_ov002_0210da40;
-extern SharedFilePtr gFeatherModelFile;
-extern SharedFilePtr gPFlowerOpenModelFile;
-extern SharedFilePtr gPFlowerCloseModelFile;
+extern ModelFile data_ov002_0210d9a0;
+extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gOneUpMushroomModelFile;
+extern ModelFile gBombheiModelFile;
+extern ModelFile gShellGreenModelFile;
+extern ModelFile gScaleUpKinokoModelFile;
+extern ModelFile data_ov002_0210da40;
+extern ModelFile gFeatherModelFile;
+extern ModelFile gPFlowerOpenModelFile;
+extern ModelFile gPFlowerCloseModelFile;
+
 extern CLPS_Block data_ov002_0210d954;
 
 extern void hold_d_a_obj_hatena_block(void *thiz, void *kcl, void *mtx, int fix, short s,
@@ -201,28 +202,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* The block's file-scope SharedFilePtr objects, spelled through the same
-   wrapper idiom the landed folds use: the handles' code is the veneer pair
-   the cartridge already carries, so the wrappers get no bodies of their own.
-   The constructors alias ModelFile::ModelFile (model), AnimFile::AnimFile
-   (animation) and ClsnFile::ClsnFile (collision) in this unit's manifest, and the
-   destructors ModelFile::~ModelFile, AnimFile::~AnimFile and
-   ClsnFile::~ClsnFile. */
-struct HatenaBlockModelFilePtr : SharedFilePtr {
-    HatenaBlockModelFilePtr(unsigned int id);
-    ~HatenaBlockModelFilePtr();
-};
-
-struct HatenaBlockAnimFileHandle : SharedFilePtr {
-    HatenaBlockAnimFileHandle(unsigned int id);
-    ~HatenaBlockAnimFileHandle();
-};
-
-struct HatenaBlockClsnFileHandle : SharedFilePtr {
-    HatenaBlockClsnFileHandle(unsigned int id);
-    ~HatenaBlockClsnFileHandle();
-};
-
 /* -------------------------------------------------------------------------- */
 /* The six model handles, the animation handle and the collision handle, in
    static-initializer order: the initializer constructs each and registers
@@ -230,14 +209,14 @@ struct HatenaBlockClsnFileHandle : SharedFilePtr {
    animation to dExtFrameCtrl_c::LoadFile and the collision one to
    dBgW_Kc::LoadFile. */
 /* -------------------------------------------------------------------------- */
-HatenaBlockModelFilePtr   data_ov102_0214e800(0x800e); /* ITEM/VS BMD */
-HatenaBlockModelFilePtr   data_ov102_0214e7e8(ASSET_HATENA_BOX_BMD);  /* HATENA_BLOCK BMD */
-HatenaBlockModelFilePtr   data_ov102_0214e808(ASSET_HATENA_KARABOX_BMD);  /* HATENA anim BMD */
-HatenaBlockModelFilePtr   data_ov102_0214e7f0(ASSET_OBJ_CAP_BOX_M_BMD);  /* CAP_BLOCK_M BMD */
-HatenaBlockModelFilePtr   data_ov102_0214e7d8(ASSET_OBJ_CAP_BOX_L_BMD);  /* CAP_BLOCK_L BMD */
-HatenaBlockModelFilePtr   data_ov102_0214e7e0(ASSET_OBJ_CAP_BOX_W_BMD);  /* CAP_BLOCK_W BMD */
-HatenaBlockAnimFileHandle data_ov102_0214e7f8(ASSET_HATENA_KARABOX_BCA);  /* HATENA BCA */
-HatenaBlockClsnFileHandle data_ov102_0214e7d0(0x800d); /* KCL */
+ModelFile data_ov102_0214e800(0x800e);                   /* ITEM/VS BMD */
+ModelFile data_ov102_0214e7e8(ASSET_HATENA_BOX_BMD);     /* HATENA_BLOCK BMD */
+ModelFile data_ov102_0214e808(ASSET_HATENA_KARABOX_BMD); /* HATENA anim BMD */
+ModelFile data_ov102_0214e7f0(ASSET_OBJ_CAP_BOX_M_BMD);  /* CAP_BLOCK_M BMD */
+ModelFile data_ov102_0214e7d8(ASSET_OBJ_CAP_BOX_L_BMD);  /* CAP_BLOCK_L BMD */
+ModelFile data_ov102_0214e7e0(ASSET_OBJ_CAP_BOX_W_BMD);  /* CAP_BLOCK_W BMD */
+AnimFile data_ov102_0214e7f8(ASSET_HATENA_KARABOX_BCA);  /* HATENA BCA */
+ClsnFile data_ov102_0214e7d0(0x800d);                    /* KCL */
 
 /* The initializer copies native member-pointer constants into the tables
    below. Their complete .data contribution is 0x0214e258..0x0214e3a8. */

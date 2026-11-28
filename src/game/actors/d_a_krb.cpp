@@ -91,17 +91,6 @@ typedef struct {
     unsigned char flag : 1;
 } Flags;
 
-/* Resource handles: the files the Goombas load are read through filePtr.
-   dExtSimpleModel_c handles construct through
-   ModelFile::ModelFile and destroy through ModelFile::~ModelFile. Animation handles
-   construct through AnimFile::AnimFile and destroy through
-   AnimFile::~AnimFile. The manifest aliases those undefined members
-   onto the ROM symbols. */
-struct KrbModelFilePtr : SharedFilePtr {
-    KrbModelFilePtr(u32 fileID);
-    ~KrbModelFilePtr();
-};
-
 /* A state handler: data_ov084_02130d74 holds one pointer-to-member per
    daKrb_c::State. */
 typedef void (daKrb_c::*StateHandler)();
@@ -152,24 +141,27 @@ enum {
     SND_TUMBLE_BOUNCE_LATER = 0x13b   /* second and third bounce */
 };
 
-/* data_ov084_02130cf8 is the BMD this TU LoadFile / Release. The other
-   six handles are never passed to a SharedFilePtr method; this TU reads
-   filePtr as the loaded BCA. Selected by role (see SetAnim calls):
+/* data_ov084_02130cf8 is the BMD this TU loads and releases directly. The
+   seven animation handles are loaded and released through
+   sKuriboAnimationFiles. Six of them are read through filePtr as their
+   BCAs; gKuriboRecoverAnimationFile is only loaded and released.
+   gKuriboLowModelModelFile, the low-detail model, is constructed here, but
+   nothing in this TU loads it. The six by role (see SetAnim calls):
    02130ce8 is the walk animation (target speed data_ov084_02130228[type],
    also what the Goomba returns to after a pause or tumble), 02130cf0 the
    faster one chosen when it speeds up to data_ov084_02130268[type],
    02130cc8 the standing one a king minion plays while its target speed is
    0, 02130cc0 the tumble animation, 02130ce0 the one played on deaths 2, 5
    and 7, and 02130cd0 the one played on deaths 3, 4 and 6. */
-extern KrbAnimationFileHandle data_ov084_02130cc0;
-extern KrbAnimationFileHandle data_ov084_02130cc8;
-extern KrbAnimationFileHandle data_ov084_02130cd0;
-extern KrbAnimationFileHandle gKuriboRecoverAnimationFile;
-extern KrbAnimationFileHandle data_ov084_02130ce0;
-extern KrbAnimationFileHandle data_ov084_02130ce8;
-extern KrbAnimationFileHandle data_ov084_02130cf0;
-extern KrbModelFilePtr data_ov084_02130cf8;
-extern KrbModelFilePtr gKuriboLowModelModelFile;
+extern AnimFile data_ov084_02130cc0;
+extern AnimFile data_ov084_02130cc8;
+extern AnimFile data_ov084_02130cd0;
+extern AnimFile gKuriboRecoverAnimationFile;
+extern AnimFile data_ov084_02130ce0;
+extern AnimFile data_ov084_02130ce8;
+extern AnimFile data_ov084_02130cf0;
+extern ModelFile data_ov084_02130cf8;
+extern ModelFile gKuriboLowModelModelFile;
 extern StateHandler data_ov084_02130d74[];
 extern "C" int func_02037e20(int *p);
 void func_02012694(unsigned int id, const Vector3 *pos);
@@ -1847,19 +1839,17 @@ SpawnInfo<daKrb_c> g_profile_KURIBO_L = {
     0x01000000,
 };
 
-/* The nine file-scope resource handles, in retail initializer order. Two
-   model files (ModelFile::ModelFile / ModelFile::~ModelFile), then seven animation files
-   (AnimFile::AnimFile / AnimFile::~AnimFile); the manifest
-   aliases each wrapper ctor/dtor onto those ROM symbols. */
-KrbModelFilePtr data_ov084_02130cf8(ASSET_KURIBO_MODEL_BMD);
-KrbModelFilePtr gKuriboLowModelModelFile(ASSET_KURIBO_LOW_MODEL_BMD);
-KrbAnimationFileHandle data_ov084_02130ce8(ASSET_KURIBO_WALK_BCA);
-KrbAnimationFileHandle data_ov084_02130ce0(ASSET_KURIBO_ROLLING_BCA);
-KrbAnimationFileHandle data_ov084_02130cd0(ASSET_KURIBO_STRETCH_BCA);
-KrbAnimationFileHandle data_ov084_02130cc0(ASSET_KURIBO_UNBALANCE_BCA);
-KrbAnimationFileHandle gKuriboRecoverAnimationFile(ASSET_KURIBO_RECOVER_BCA);
-KrbAnimationFileHandle data_ov084_02130cc8(ASSET_KURIBO_WAIT_BCA);
-KrbAnimationFileHandle data_ov084_02130cf0(ASSET_KURIBO_RUN_BCA);
+/* The nine file-scope resource handles, in retail initializer order: two
+   model files, then seven animation files. */
+ModelFile data_ov084_02130cf8(ASSET_KURIBO_MODEL_BMD);
+ModelFile gKuriboLowModelModelFile(ASSET_KURIBO_LOW_MODEL_BMD);
+AnimFile data_ov084_02130ce8(ASSET_KURIBO_WALK_BCA);
+AnimFile data_ov084_02130ce0(ASSET_KURIBO_ROLLING_BCA);
+AnimFile data_ov084_02130cd0(ASSET_KURIBO_STRETCH_BCA);
+AnimFile data_ov084_02130cc0(ASSET_KURIBO_UNBALANCE_BCA);
+AnimFile gKuriboRecoverAnimationFile(ASSET_KURIBO_RECOVER_BCA);
+AnimFile data_ov084_02130cc8(ASSET_KURIBO_WAIT_BCA);
+AnimFile data_ov084_02130cf0(ASSET_KURIBO_RUN_BCA);
 
 /* One pointer-to-member per State, in state-index order. Each &daKrb_c::
    expression is an 8-byte {code address, 0} constant in .data, and

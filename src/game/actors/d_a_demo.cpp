@@ -184,13 +184,8 @@ struct Ent
   char pad30[0x1c];
 };
 
-/* shadow struct 'SharedFilePtr' */
-struct SharedFilePtr;
-
 /* shadow struct 'BMD_File' */
 struct BMD_File;
-
-/* shadow struct 'Vector3' */
 
 /* shadow typedef 's32' */
 typedef int s32;
@@ -200,39 +195,6 @@ typedef unsigned char u8;
 
 /* shadow typedef 'u16' */
 typedef unsigned short u16;
-
-/* shadow typedef 'Vector3' */
-
-/* Lakitu's model, animation and texture-sequence file handles, owned and
- * constructed by d_a_c_jugem.cpp's static init. Same TU-local wrapper
- * spellings as the owning TU. */
-struct JugemModelFile : SharedFilePtr {
-    JugemModelFile(u32 fileID);
-    ~JugemModelFile();
-};
-
-struct JugemAnimationFilePtr : SharedFilePtr {
-    JugemAnimationFilePtr(u32 fileID);
-    ~JugemAnimationFilePtr();
-};
-
-struct JugemTexSequenceFilePtr : SharedFilePtr {
-    JugemTexSequenceFilePtr(u32 fileID);
-    ~JugemTexSequenceFilePtr();
-};
-
-struct DemoModelFile : SharedFilePtr {
-    DemoModelFile(unsigned int fileID);
-    ~DemoModelFile();
-};
-struct DemoAnimFile : SharedFilePtr {
-    DemoAnimFile(unsigned int fileID);
-    ~DemoAnimFile();
-};
-struct DemoTexSeqFile : SharedFilePtr {
-    DemoTexSeqFile(unsigned int fileID);
-    ~DemoTexSeqFile();
-};
 
 extern "C" {
 
@@ -337,8 +299,15 @@ extern daPly_c *gPlayers[];
 extern int data_ov002_0210b964[3];
 extern Matrix4x3 gInvViewMtx;
 extern unsigned char gGameMode;
-extern SharedFilePtr gPowerStarModelFile;
-extern JugemModelFile data_ov085_0213074c;
+extern ModelFile gPowerStarModelFile;
+/* Lakitu's model handle, owned and constructed by d_a_c_jugem.cpp. */
+extern ModelFile data_ov085_0213074c;
+/* The demo's own model handles, defined at the bottom of this file. */
+extern ModelFile data_ov002_02110b50;
+extern ModelFile data_ov002_02110b70;
+extern ModelFile data_ov002_02110b78;
+extern ModelFile data_ov002_02110b98;
+extern ModelFile data_ov002_02110c18;
 extern SharedFilePtr *data_ov002_0210b600[1];
 extern SharedFilePtr *data_ov002_0210b604[1];
 extern SharedFilePtr *data_ov002_0210b608[1];
@@ -347,8 +316,9 @@ extern SharedFilePtr *data_ov002_0210b610[1];
 extern SharedFilePtr *data_ov002_0210bcf0[];
 extern SharedFilePtr *data_ov002_0210bd24[];
 extern int data_ov002_0210b614;
-extern JugemTexSequenceFilePtr data_ov085_0213073c;
-extern JugemAnimationFilePtr data_ov085_02130744;
+/* Lakitu's texture-sequence and animation handles, also d_a_c_jugem.cpp's. */
+extern TexSeqFile data_ov085_0213073c;
+extern AnimFile data_ov085_02130744;
 /* The file handles and their registration nodes are defined at the
    bottom of this file; only the 12-byte gap between the two out-of-order
    nodes stays here so the function-local Vector3 statics keep their retail
@@ -2892,7 +2862,7 @@ int daDemo_c::func_ov002_020f7410(unsigned char *in, int sel)
         p->y = 0x1800;
         p->z = -0x16000;
         this->mAngle.x = 0;
-        this->mAngle.y = 0xffffb3c0;
+        this->mAngle.y = -0x4c40;
         this->mAngle.z = 0;
         Message::func_0201f138();
     }
@@ -3406,40 +3376,40 @@ OamAttr data_ov002_0210b868[1] = {{0x00f8, 0x41f8, 0x705e, 0xffff}};
 struct OamAttr *data_ov002_0210b6a8[2] = {data_ov002_0210b768, data_ov002_0210b868};
 extern "C" {
 
-DemoModelFile data_ov002_02110b50(0x49b);
-DemoModelFile data_ov002_02110b98(0x3ef);
-DemoModelFile data_ov002_02110c18(0x3f3);
-DemoAnimFile data_ov002_02110bf8(0x3f4);
-DemoAnimFile data_ov002_02110c10(0x3d6);
-DemoAnimFile data_ov002_02110bd0(0x3da);
-DemoAnimFile data_ov002_02110b28(0x3ea);
-DemoAnimFile data_ov002_02110bf0(0x3e0);
-DemoAnimFile data_ov002_02110b68(0x3e2);
-DemoAnimFile data_ov002_02110ba0(0x3e4);
-DemoAnimFile data_ov002_02110bb0(0x3dc);
-DemoAnimFile data_ov002_02110b48(0x3de);
-DemoAnimFile data_ov002_02110b30(0x3e6);
-DemoAnimFile data_ov002_02110be8(0x3d8);
-DemoAnimFile data_ov002_02110c08(0x3e8);
-DemoAnimFile data_ov002_02110c00(0x3ec);
-DemoAnimFile data_ov002_02110bd8(0x3ed);
-DemoTexSeqFile data_ov002_02110b60(0x3d7);
-DemoTexSeqFile data_ov002_02110be0(0x3d9);
-DemoTexSeqFile data_ov002_02110b90(0x3db);
-DemoTexSeqFile data_ov002_02110bc0(0x3dd);
-DemoTexSeqFile data_ov002_02110b80(0x3df);
-DemoTexSeqFile data_ov002_02110b88(0x3e1);
-DemoTexSeqFile data_ov002_02110b38(0x3e3);
-DemoTexSeqFile data_ov002_02110ba8(0x3e5);
-DemoTexSeqFile data_ov002_02110b20(0x3e7);
-DemoTexSeqFile data_ov002_02110b40(0x3e9);
-DemoTexSeqFile data_ov002_02110b58(0x3eb);
-DemoTexSeqFile data_ov002_02110bb8(0x3ee);
-DemoTexSeqFile data_ov002_02110b10(0x3f5);
-DemoTexSeqFile data_ov002_02110bc8(0x3f8);
-DemoTexSeqFile data_ov002_02110b18(0x3fa);
-DemoModelFile data_ov002_02110b70(0x461);
-DemoModelFile data_ov002_02110b78(0x475);
+ModelFile data_ov002_02110b50(0x49b);
+ModelFile data_ov002_02110b98(0x3ef);
+ModelFile data_ov002_02110c18(0x3f3);
+AnimFile data_ov002_02110bf8(0x3f4);
+AnimFile data_ov002_02110c10(0x3d6);
+AnimFile data_ov002_02110bd0(0x3da);
+AnimFile data_ov002_02110b28(0x3ea);
+AnimFile data_ov002_02110bf0(0x3e0);
+AnimFile data_ov002_02110b68(0x3e2);
+AnimFile data_ov002_02110ba0(0x3e4);
+AnimFile data_ov002_02110bb0(0x3dc);
+AnimFile data_ov002_02110b48(0x3de);
+AnimFile data_ov002_02110b30(0x3e6);
+AnimFile data_ov002_02110be8(0x3d8);
+AnimFile data_ov002_02110c08(0x3e8);
+AnimFile data_ov002_02110c00(0x3ec);
+AnimFile data_ov002_02110bd8(0x3ed);
+TexSeqFile data_ov002_02110b60(0x3d7);
+TexSeqFile data_ov002_02110be0(0x3d9);
+TexSeqFile data_ov002_02110b90(0x3db);
+TexSeqFile data_ov002_02110bc0(0x3dd);
+TexSeqFile data_ov002_02110b80(0x3df);
+TexSeqFile data_ov002_02110b88(0x3e1);
+TexSeqFile data_ov002_02110b38(0x3e3);
+TexSeqFile data_ov002_02110ba8(0x3e5);
+TexSeqFile data_ov002_02110b20(0x3e7);
+TexSeqFile data_ov002_02110b40(0x3e9);
+TexSeqFile data_ov002_02110b58(0x3eb);
+TexSeqFile data_ov002_02110bb8(0x3ee);
+TexSeqFile data_ov002_02110b10(0x3f5);
+TexSeqFile data_ov002_02110bc8(0x3f8);
+TexSeqFile data_ov002_02110b18(0x3fa);
+ModelFile data_ov002_02110b70(0x461);
+ModelFile data_ov002_02110b78(0x475);
 
 /* One-entry file lists InitResources hands to anmModel_c::func_ov002_020f6618:
    the BCA list and the BTP list for param1 0x12 (0x0210b60c, 0x0210b608) and
