@@ -916,6 +916,81 @@ class BaselineTests(unittest.TestCase):
                 CDA.load_baseline(pathlib.Path(tmp) / "absent.json"), set())
 
 
+class BaselineRatchetTests(unittest.TestCase):
+    """A branch must not grow config/decl-agreement-baseline.json."""
+
+    def _repo(self, tmp, initial_findings=()):
+        root = pathlib.Path(tmp)
+        run = lambda *a: subprocess.run(["git", *a], cwd=str(root),
+                                        capture_output=True, text=True, check=True)
+        run("init", "-q", "-b", "main")
+        run("config", "user.email", "t@example.invalid")
+        run("config", "user.name", "t")
+        (root / "src").mkdir(parents=True, exist_ok=True)
+        (root / "include").mkdir(parents=True, exist_ok=True)
+        (root / "include" / "types.h").write_text(TYPES_H, encoding="utf-8")
+        (root / "src" / "old.c").write_text("void old_fn(void) {}\n", encoding="utf-8")
+        CDA.write_baseline(initial_findings,
+                           root / "config" / "decl-agreement-baseline.json")
+        run("add", "-A")
+        run("commit", "-qm", "base")
+        return root, run
+
+    def _one(self, symbol="Spawn", kind="return", file="src/old.c", got="int"):
+        return {"symbol": symbol, "kind": kind, "file": file, "line": 1,
+                "decl": "int (void)", "got": got, "want": "void",
+                "basis": "definition", "ref_file": "src/Spawn.c", "ref_line": 1,
+                "ref": "void (void)"}
+
+    def test_adding_a_new_baseline_entry_fails_even_without_source_edits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, _run = self._repo(tmp, [self._one()])
+            bpath = root / "config" / "decl-agreement-baseline.json"
+            CDA.write_baseline([self._one(), self._one(symbol="Lay0", file="src/new.c")],
+                               bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(growth, [("Lay0", "src/new.c", "return:int")])
+            old_repo, old_base = CDA.REPO, CDA.BASELINE
+            CDA.REPO, CDA.BASELINE = root, bpath
+            buf = io.StringIO()
+            old_stdout = sys.stdout
+            sys.stdout = buf
+            try:
+                rc = CDA.main(["--changed", "HEAD"])
+            finally:
+                sys.stdout = old_stdout
+                CDA.REPO, CDA.BASELINE = old_repo, old_base
+            self.assertEqual(rc, 1)
+            self.assertIn("ratchet cannot grow", buf.getvalue())
+
+    def test_shrinking_baseline_is_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, _run = self._repo(tmp, [self._one(), self._one(symbol="Other")])
+            bpath = root / "config" / "decl-agreement-baseline.json"
+            CDA.write_baseline([self._one()], bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(growth, [])
+
+    def test_relocating_entry_from_deleted_file_is_allowed_one_for_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, run = self._repo(tmp, [self._one(file="src/old.c")])
+            run("rm", "-q", "src/old.c")
+            (root / "src").mkdir(parents=True, exist_ok=True)
+            (root / "src" / "folded.c").write_text("void old_fn(void) {}\n", encoding="utf-8")
+            bpath = root / "config" / "decl-agreement-baseline.json"
+            CDA.write_baseline([self._one(file="src/folded.c")], bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(growth, [])
+            CDA.write_baseline(
+                [self._one(file="src/folded.c"), self._one(file="src/extra.c")], bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(len(growth), 1)
+
+
 class VacuousPassTests(unittest.TestCase):
     """A scan that inspected nothing must not report a clean tree."""
 
@@ -1789,7 +1864,7 @@ class DeclarationScopeTests(unittest.TestCase):
     `namespace Memory { void Deallocate(void *, Heap *); }` in include/Memory.h
     declares `_ZN6Memory10DeallocateEPvPN5mHeap6Heap_tE`, but it was recorded as a
     declaration of the flat name `Deallocate`, which the tree ALSO defines (C
-    linkage, src/Deallocate.cpp). That one record made a false arity finding
+    linkage, src/FileLoader.cpp). That one record made a false arity finding
     against the C function, and made Memory.h answer the redeclaration gate for
     every C-linkage `extern void Deallocate(void *);`. The definition branches
     already claimed nothing in a mangled scope; declarations now do the same.
@@ -2451,7 +2526,7 @@ class NativeFreeOverloadTests(unittest.TestCase):
 class CFunctionWithCxxOverloadTests(unittest.TestCase):
     """A C function and a C++ inline overload of its name are two entities.
 
-    The tree's shape: NitroSDK's `VEC_Add` is C, defined in src/VEC_Add.c and
+    The tree's shape: NitroSDK's `VEC_Add` is C, defined in src/engine/fx/FX_vec.c and
     declared `extern "C"` in nitro/fx/fx_vec.h; math/CalcLib.h adds an inline
     `VEC_Add(Vector3 *, ...)` that forwards to it, after the C++ guard closes the
     extern "C" block. Measuring either one against the other's body is comparing
@@ -2477,7 +2552,7 @@ class CFunctionWithCxxOverloadTests(unittest.TestCase):
         def tree(t):
             t.write("include/fx_vec.h", self.SDK_H)
             t.write("include/CalcLib.h", self.OVERLOAD_H)
-            t.write("src/VEC_Add.c",
+            t.write("src/engine/fx/FX_vec.c",
                     '#include "fx_vec.h"\n'
                     "void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab)\n"
                     "{\n    ab->x = a->x + b->x;\n}\n")
@@ -2518,7 +2593,7 @@ class CFunctionWithCxxOverloadTests(unittest.TestCase):
                 reverse=reverse)
             self.assertEqual([(f["kind"], f["got"], f["want"], f["ref_file"])
                               for f in findings],
-                             [("return", "int", "void", "src/VEC_Add.c")])
+                             [("return", "int", "void", "src/engine/fx/FX_vec.c")])
 
     def test_a_c_declaration_matching_NO_entity_is_still_reported(self):
         for reverse in (False, True):

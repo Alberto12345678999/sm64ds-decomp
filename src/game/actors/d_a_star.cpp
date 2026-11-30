@@ -230,6 +230,57 @@ daStar_c::~daStar_c()
 
 #pragma defer_codegen on
 
+/* The four actor-profile factories. They end the object (ov002
+ * 0x020ebe5c..0x020ebf8c, directly after daStar_c::InitResources), so under
+ * defer_codegen they are defined first, in reverse ROM order. */
+
+/* Reconstructed source-style name: SM64DS proves daStar_c through RTTI,
+ * allocation size, vtable identity, and the STAR registry profile;
+ * later EAD lineage supplies classInit. Exact original spelling is not
+ * preserved. Historical alias: PowerStar_Spawn.
+ *
+ * `new` alone reproduces the body: the fBase_c::operator new(1220) call, the
+ * dEnemyBase_c C2, the vptr store and the member constructors (dCcAcPos_c,
+ * dBgCh_Actr, two dExtAnmModel_c, dExtShadowModel_c). */
+daStar_c *daStar_c_classInit_STAR() {
+    return new daStar_c();
+}
+
+/* Reconstructed source-style name: SM64DS proves daStar_c through RTTI,
+ * allocation size, vtable identity, and the SILVER_STAR registry profile;
+ * later EAD lineage supplies classInit. Exact original spelling is not
+ * preserved. Historical alias: SilverStar_Spawn.
+ *
+ * `new` alone reproduces the body: the fBase_c::operator new(1220) call, the
+ * dEnemyBase_c C2, the vptr store and the member constructors (dCcAcPos_c,
+ * dBgCh_Actr, two dExtAnmModel_c, dExtShadowModel_c). */
+daStar_c *daStar_c_classInit_SILVER_STAR() {
+    return new daStar_c();
+}
+
+/* Reconstructed source-style name: SM64DS proves daStarBase_c through RTTI,
+ * allocation size, vtable identity, and the STARBASE registry profile;
+ * later EAD lineage supplies classInit. Exact original spelling is not
+ * preserved. Historical alias: StarMarker_Spawn.
+ *
+ * `new` alone reproduces the body: the fBase_c::operator new(476) call, the
+ * dActor_c C2, the vptr store and the member constructors (dCcAcPos_c,
+ * dExtSimpleModel_c, dExtShadowModel_c). */
+daStarBase_c *daStarBase_c_classInit() {
+    return new daStarBase_c();
+}
+
+/* StarCamera_Spawn -- the factory the STAR_CAMERA actor profile registers
+ * (ov002 0x020ebe5c..0x020ebe8c). It allocates 0xd4 bytes, exactly
+ * sizeof(dActor_c), runs dActor_c's constructor on the allocation and hands
+ * it back: the surviving vptr is dActor_c's. No most-derived vptr is
+ * installed and the ROM keeps no identifying RTTI record for it, so this is
+ * a bare dActor_c. StarCamera is the profile-derived label, not a recovered
+ * class name. */
+void *StarCamera_Spawn(void) {
+    return new dActor_c;
+}
+
 /* Spawn-time set-up for the Power Star (actor 0xb2) and the silver star
  * (0xb3). Loads the shared animation files and the star models, then picks the
  * first State from the Kind in param1 bits 4..7: kinds 0, 5, 6 and 7 idle,
@@ -1080,7 +1131,7 @@ int daStar_c::PickCollectSoundID() {
  * mode 2 for 0), the star jumps to 30.0 above the player, is shown at scale
  * 1.0 (3.0 for a mega player), and plays the pose animation (another one under
  * water); it becomes STATE_COLLECT_HOLD. If the player refuses and
- * func_ov002_020ca0f4 says so, the star hovers 200.0 above the player;
+ * IsStateNoControl says so, the star hovers 200.0 above the player;
  * otherwise, in a VS match, it takes one star off the player's VS count
  * (GiveVsStars -1, when the count is not zero) and bounces away. */
 extern "C" {
@@ -1154,7 +1205,7 @@ void daStar_c::StateCollectBegin() {
             Sound::ChangeMusicVolume(0, 0x7f000);
         }
     } else {
-        if ((common)->func_ov002_020ca0f4() != 0) {
+        if ((common)->IsStateNoControl() != 0) {
             int *s = &mPlayer->mPos.x;
             mPos.x = s[0];
             mPos.y = s[1];
@@ -1323,7 +1374,7 @@ LA:
 /* STATE_SAVE_MESSAGE: walks the save prompt one mTalkStep at a time. Step 2
  * waits for the talk to end (answer 1 shows saving message 0x295 and goes to
  * 3, answer 2 ends the talk and skips to 4), 3 and 5 wait for the message box
- * to close (data_0209d660), 4 asks func_ov002_020c6e14 whether there is more
+ * to close (data_0209d660), 4 asks ShowStarCountMessage whether there is more
  * to say, and 6 hides the star and finishes the collection. Kind 9 keeps
  * adjusting the music. */
 void daStar_c::StateSaveMessage() {
@@ -1356,7 +1407,7 @@ void daStar_c::StateSaveMessage() {
         }
         break;
     case 4:
-        if (mPlayer->func_ov002_020c6e14() != 0) {
+        if (mPlayer->ShowStarCountMessage() != 0) {
             mTalkStep++;
         } else {
             mTalkStep += 2;

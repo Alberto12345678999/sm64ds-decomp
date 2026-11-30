@@ -89,7 +89,8 @@ void DecompressLZ16(void *src, void *dst);
 
 int Jump3D_InitPool(void *base, int count);
 
-extern int sJumpLastPick;
+int sJumpLastPick = -1;
+VecFx32 sJumpRenderScale = {0x2800, 0x2800, 0x1000};
 extern u8 gMainScreenLayers;
 extern s16 data_02082614[];
 extern int sJump3DMarioCount;
@@ -110,6 +111,19 @@ int Heyho_AllIdle(void);
 int Heyho_InitPool(Heyho *ptr, int n);
 void Jump3D_EnableInput(void);
 
+/* dScMgJump_c's factory, ending the object at 0x020eeafc. `new dScMgJump_c`
+ * reproduces it: the inline dScMgD3DBase_c constructor (dScMgBase_c's C2, its
+ * vtable, mDrawSubScreen, the empty loop over the two cameras, mParticle),
+ * then this class's vtable, mModel, the mPlayers array and the mHeyhos array.
+ * Defined first so the reverse emission ends the object with it.
+ *
+ * Reconstructed source-style name: SM64DS proves dScMgJump_c through RTTI,
+ * allocation size, vtable identity, and the MG_JUMP registry profile;
+ * later EAD lineage supplies classInit. Exact original spelling is not
+ * preserved. Historical alias: MgBounceAndPounce_Spawn. */
+dScMgJump_c *dScMgJump_c_classInit(void) {
+    return new dScMgJump_c;
+}
 
 /* Slot 18. 0 is an eat (one more egg, capped like the HUD score), 0x12 a
  * miss that clears the count and the shared scene's copy of it; anything
@@ -447,9 +461,8 @@ s32 dScMgJump_c::Render()
     mModel.mat4x3 = gScratchMtx;
 
     {
-        /* Kept (#821 r77): the ROM copy-initializes the scale with one
-           ldm/stm block move, which only a POD VecFx32 gives; Render takes
-           the game's Vector3, so it casts there. */
+        /* The ROM copy-initializes the scale with one ldm/stm block move,
+           which only a POD VecFx32 gives. */
         VecFx32 t = sJumpRenderScale;
         ModelComponents *obj;
         MaterialState *mat;
@@ -460,7 +473,7 @@ s32 dScMgJump_c::Render()
         obj->func_02045e44(1, 0);
         mat->texTransT = mAccum;
 
-        mModel.Render((Vector3 *)&t);
+        mModel.Render(&t);
     }
 
     Jump3D_DrawAll();

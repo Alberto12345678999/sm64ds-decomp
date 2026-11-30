@@ -326,14 +326,18 @@ extern "C" {
 
 extern int __aeabi_idiv(int a, int b);
 extern const s16 data_02086384[];
-extern int data_020a4d44;
-extern unsigned int sCaptureLock;
-extern unsigned int sAlarmLock;
-extern unsigned int sChannelLock;
-extern NNSFndList sFreeList;
-extern NNSFndList sPrioList;
-extern SoundPlayerRecord sPlayer[];
-extern NNSSndSeqPlayer sSeqPlayer[];
+/* Player table through the 16 sequence players. Later BSS in this file is a
+   separate cluster: its sizes drop back under these arrays, so it stays extern. */
+#pragma cplusplus off
+int data_020a4d44;
+unsigned int sCaptureLock;
+unsigned int sAlarmLock;
+unsigned int sChannelLock;
+NNSFndList sFreeList;
+NNSFndList sPrioList;
+struct SoundPlayerRecord sPlayer[32];
+NNSSndSeqPlayer sSeqPlayer[16];
+#pragma cplusplus on
 extern NNSFndList data_020a552c;
 extern int data_020a5538[];
 extern struct E data_020a5578[];
@@ -390,9 +394,9 @@ extern void SND_DestroyBank(struct SNDBankData *bank);
 extern void SND_AssignWaveArc(struct SNDBankData *bank, int index, struct SNDWaveArc *waveArc);
 
 /* In-span forward declarations. */
-extern int func_0204eda4(int r0, char* a, u32 idx);
+extern int func_0204eda4(FSFile *file, struct S82 *archive, u32 idx);
 extern int func_0204ee10(struct S82 *self);
-extern int func_0204ede8(struct S82 *o, unsigned int i);
+extern unsigned char *func_0204ede8(struct S82 *o, unsigned int i);
 extern int func_0204ee40(struct S82 *self, char *name, char *p);
 extern int func_0204ef9c(void* p);
 extern void func_0204efe0(void);
@@ -2423,21 +2427,21 @@ extern "C" int func_0204ee10(struct S82 *self) {
     return 1;
 }
 
-extern "C" int func_0204ede8(struct S82 *o, unsigned int i) {
-    int r = 0;
+extern "C" unsigned char *func_0204ede8(struct S82 *o, unsigned int i) {
+    unsigned char *r = 0;
     if (i < o->f54->fileCount) {
-        r = (int)o->f58 + o->f54->files[i].start;
+        r = o->f58 + o->f54->files[i].start;
     }
     return r;
 }
 
-extern "C" int func_0204eda4(int r0, char *a, u32 idx) {
+extern "C" int func_0204eda4(FSFile *file, struct S82 *archive, u32 idx) {
     int r = 0;
-    if (idx < ((struct S82 *)a)->f54->fileCount) {
+    if (idx < archive->f54->fileCount) {
         FSFileID id;
-        id.arc = &((struct S82 *)a)->arc;
+        id.arc = &archive->arc;
         id.file_id = idx;
-        r = FS_OpenFileFast((FSFile *)r0, id);
+        r = FS_OpenFileFast(file, id);
     }
     return r;
 }

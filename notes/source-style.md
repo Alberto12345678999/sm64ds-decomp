@@ -145,6 +145,7 @@ source, with comments and string/character literals masked:
 | `handspelled-member` | `_ZN...` member/namespace bindings in declarations, definitions, or calls |
 | `unknown-field` | `unk_` followed by hexadecimal digits |
 | `modern-nullptr` | The `nullptr` token |
+| `opaque-data-struct` | Single-field struct wrapping a raw fixed-size scalar array (`typedef struct { u32 w[N]; } Lay0;`) |
 
 Existing occurrences are compared per file, rule, normalized matched spelling,
 and multiplicity against the base. Whitespace alone does not change that spelling;
@@ -160,6 +161,9 @@ When a newly introduced recognized pattern is required, add a reviewed entry to
 positive total-occurrence cap `count`, `reason`, and `evidence`. Old occurrences
 consume that cap even when already banked in the base, so it cannot authorize an
 extra occurrence on every PR. No path globs or rule-wide suppression.
+`handspelled-member` exceptions are rejected on `.c` files (mangled C++ bindings
+belong in `.cpp`), and `--base` rejects bulk additions of more than 20 new
+non-relocated exceptions per PR.
 Use the actual repo-relative path and normalized spelling from the diagnostic,
 with evidence for the specific retained source form.
 
@@ -194,7 +198,7 @@ above, adding `-Iinclude` for production TUs:
 | Input | clang-tidy 19.1.0 result |
 |---|---|
 | `tools/style_fixtures/good.cpp` | Exit 0; no selected diagnostics. |
-| `src/GetSoundMode.c` (C99) | Exit 0; no selected diagnostics. |
+| `src/Display.cpp` (C99) | Exit 0; no selected diagnostics. |
 | `src/game/actors/d_a_yegg.cpp` | Exit 1: `fBase_c.h`'s operator-new parameter type disagrees with Clang's target `size_t`. |
 | `src/minigames/d_mg_trmpln2_mario.cpp` | Exit 1: conflicting declarations (`data_ov006_0214059c`, `func_ov006_020e6e3c`, etc.) and an out-of-line member declaration; stopped after 20 errors. |
 
