@@ -778,12 +778,12 @@ void dScStage_c::RenderBouncingArrows() {
     A = gGamePaused;
     if ((A == 0 && gShowTouchScreenArrows != 0 && !IsVsMode()) ||
         (A != 0 && (unsigned char)(sPauseState + 0xf7) <= 2u)) {
-        OAM::Render(0, &OAM::BOUNCING_ARROW, 64, r4, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, &OAM::BOUNCING_ARROW, 128, r4, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, &OAM::BOUNCING_ARROW, 192, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 64, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 128, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 192, r4, -1, -1, 0x1000, 0x1000, 0, -1);
     } else {
-        OAM::Render(0, &OAM::BOUNCING_ARROW, 12, r4, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, &OAM::BOUNCING_ARROW, 244, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 12, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 244, r4, -1, -1, 0x1000, 0x1000, 0, -1);
     }
 }
 void dScStage_c::LC_Render() {
@@ -4013,7 +4013,7 @@ int dScStage_c::Render() {
     return 1;
 }
 
-void func_02032f54();
+void UpdateOpenMessageVS();
 void func_02011c24();
 void OpenMessageVS(int a);
 extern "C" {
@@ -4050,7 +4050,7 @@ int dScStage_c::Behavior() {
         } else {
             u8 c9c = data_0209fc9c;
             if (c9c != 0) {
-                Message::func_02032f54();
+                Message::UpdateOpenMessageVS();
                 if (data_0209fcc8 >= 7u)
                     func_020199a4();
                 return 1;

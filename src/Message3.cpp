@@ -6,14 +6,14 @@
  * mode, against its own globals. With relocations masked, nine functions here
  * are word-identical to their single-player twins, in the same order:
  * GetLanguageIndexVS, AddChoiceVS, AddCharPairVS, AddCharVS, LayoutLineVS,
- * SetTextGlobalsVS, func_02033a80 (func_0201cfb8), Message_DrawLineBG2VS and
+ * SetTextGlobalsVS, DisplayCenteredMessageVS (DisplayCenteredMessage), Message_DrawLineBG2VS and
  * Message_DrawCenteredLineVS. The other functions are VS variants of other
  * sizes. Twins take the single-player name plus `VS` where that name exists.
  *
  * leftovers:
  * - defer_codegen is off so this file emits in source order. The per-function
  *   optimization pragmas are brackets.
- * - data_0209fc78 is a volatile macro in func_02033464 only. decl_common.h
+ * - data_0209fc78 is a volatile macro in DrawPlayerNameVS only. decl_common.h
  *   spells that byte plain, and the other functions in this file read it plain.
  * - LayoutLineVS calls the handler as (data_02092830 + idx)[-1](), the
  *   spelling of its single-player twin; data_02092830[idx - 1]() subtracts
@@ -194,21 +194,7 @@ extern ControllerInput data_0209f498[];
 }
 extern u8 NumStars(void);
 extern int func_020138dc(void);
-int UpdateWindowVS(void);
-void UpdateVS(void);
-void func_02032f54(void);
-void func_02032f9c(int a);
-void func_020331fc(int a0, int a1, int a2);
-void func_02033390(int sub);
-void func_02033464(int arg0, int arg1, int arg2);
-void func_020337ec(void);
-void func_020338b0(int a, int b, short c, int d);
-void func_02033a80(int arg0);
-void func_02033bb8(int param0);
-void DrawCenteredLinesVS(int p0, int p1);
 void Message_DrawLineBG2VS(void);
-void OpenMessageVS(int arg0);
-void LoadFont3D(void);
 
 /* The text cursor's current control record (data_0209fd0c). Bytes 3 and 4 are
  * a big-endian argument; 5 and 6 are the number-format mode and base. */
@@ -242,7 +228,11 @@ s32 GetLanguageIndexVS(void) {
     }
 }
 
-void Message::func_02031028(int arg) {
+/* LoadPlayerNameVS: reads the MBUserInfo name of the player in data_0209fc84 and
+ * translates each character through the two code tables into the message buffer; callers
+ * are AddNumberVS, DrawGlyphRunVS, MeasureLineVS, DisplayPlayerNameVS and DrawPlayerNameVS
+ */
+void Message::LoadPlayerNameVS(int arg) {
     MBUserInfo *p;
     int i;
     int j;
@@ -354,7 +344,7 @@ void Message::AddNumberVS(void) {
         }
         break;
     case 1:
-        func_02031028(-1);
+        LoadPlayerNameVS(-1);
         n2 = 0;
         if ((int)data_0209fca0 > 0) {
             u8 *pp = data_02092818;
@@ -459,7 +449,11 @@ void Message::ScrollTextVS(void) {
 }
 #pragma pop
 
-void Message::func_020316d8(int screen, int c, u32 x, void *buf) {
+/* BlitGlyphVS: copies one 8x16 glyph c from the font buffer into BG2, sub BG0 or BG3 char
+ * memory (by screen) at pixel column x, shifting when x is not tile-aligned; VS twin of
+ * DrawGlyphRun's inner blit
+ */
+void Message::BlitGlyphVS(int screen, int c, u32 x, void *buf) {
     u32 *chr;
     int pitch;
     if (screen == 1)
@@ -520,7 +514,10 @@ void Message::func_020316d8(int screen, int c, u32 x, void *buf) {
     }
 }
 
-void Message::func_020318a4(int sl) {
+/* DrawGlyphRunVS: the VS twin of DrawGlyphRun: the same 0xfd/0xfe/0xff walk over
+ * data_0209fd0c; callers are both halves of DrawCenteredLinesVS
+ */
+void Message::DrawGlyphRunVS(int sl) {
     int base;
     int acc;
     int m;
@@ -546,12 +543,12 @@ void Message::func_020318a4(int sl) {
             data_0209fd18 = param;
             val = (u16)(cmd[4] | (cmd[3] << 8));
             if (param == 1 && val == 1) {
-                func_02031028(m);
+                LoadPlayerNameVS(m);
                 i = z;
                 if (i < data_0209fca0) {
                     u8 *p = data_02092818;
                     do {
-                        func_020316d8(sl, *p, acc, (void *)base);
+                        BlitGlyphVS(sl, *p, acc, (void *)base);
                         acc = (acc + data_0208f174[*p]) & 0xff;
                         p++;
                         i++;
@@ -564,7 +561,7 @@ void Message::func_020318a4(int sl) {
         case 0xff:
             return;
         default:
-            func_020316d8(sl, op, acc, (void *)base);
+            BlitGlyphVS(sl, op, acc, (void *)base);
             acc = (acc + data_0208f174[op]) & 0xff;
             data_0209fd0c = data_0209fd0c + 1;
             break;
@@ -682,7 +679,7 @@ void Message::MeasureLineVS(void *arg) {
             data_0209fd18 = type;
             v = entry[4] | (entry[3] << 8);
             if (type == 1 && v == 1)
-                func_02031028((int)arg);
+                LoadPlayerNameVS((int)arg);
             entry = data_0209fd0c + i;
             i += entry[1];
             break;
@@ -1114,7 +1111,10 @@ void Message::SetTextGlobalsVS() {
     data_0209fd08 = bankBase + 0x30;
 }
 
-void Message::func_02032f54(void) {
+/* UpdateOpenMessageVS: per-frame hook from dScStage_c::Behavior: while a VS message is
+ * open (data_0209fc9c != 0), UpdateWindowVS and then UpdateVS
+ */
+void Message::UpdateOpenMessageVS(void) {
     if (data_0209fc9c == 0)
         return;
     if (UpdateWindowVS() == 0)
@@ -1122,7 +1122,11 @@ void Message::func_02032f54(void) {
     UpdateVS();
 }
 
-void Message::func_02032f9c(int a) {
+/* Sets VS message 0x20, clears main BG3 and draws the message for player a
+   (data_0209fc84) centred on its row 1. The sole caller,
+   dScEntry_c::InitResultResources, passes the round winner TallyRoundWinners
+   found (the local player if he won) and clears the layer when there is none. */
+void Message::DisplayWinnerTextVS(int a) {
     volatile int li;
     volatile unsigned short ls;
     int idx;
@@ -1196,7 +1200,11 @@ void Message::func_02032f9c(int a) {
     data_0209fcdc = (((data_0209fc88 + 7) >> 3) << 1);
 }
 
-void Message::func_020331fc(int a0, int a1, int a2) {
+/* DisplayPlayerNameVS: clears sub BG0 and centres the player's name (LoadPlayerNameVS)
+ * into a1 tiles at screen offset a0; sole caller is dScEntry_c::EnterResults with the
+ * local player's id
+ */
+void Message::DisplayPlayerNameVS(int a0, int a1, int a2) {
     volatile int li;
     short *scr;
     int base;
@@ -1217,7 +1225,7 @@ void Message::func_020331fc(int a0, int a1, int a2) {
         MI_CpuFill32((void *)(cp + (data_0209fc78 << 5)), li, 0x800);
     }
     scr = (short *)((u32)G2S_GetBG0ScrPtr() + a0 * 2);
-    func_02031028(1);
+    LoadPlayerNameVS(1);
 
     old = data_0209fc88;
     data_0209fc7c = (((a1 << 3) - old) >> 1) & 7;
@@ -1228,7 +1236,7 @@ void Message::func_020331fc(int a0, int a1, int a2) {
     if (i < data_0209fca0) {
         p = data_02092818;
         do {
-            func_020316d8(0, *p, acc, (void *)base);
+            BlitGlyphVS(0, *p, acc, (void *)base);
             acc = (acc + data_0208f174[*p]) & 0xff;
             p++;
             i++;
@@ -1252,7 +1260,10 @@ void Message::func_020331fc(int a0, int a1, int a2) {
     }
 }
 
-void Message::func_02033390(int sub) {
+/* ClearTextLayerVS: resets the VS globals and clears the char and screen memory of main
+ * BG3 (sub != 0) or sub BG0 (sub == 0)
+ */
+void Message::ClearTextLayerVS(int sub) {
     data_0209fc9c = 0;
     ResetGlobalsVS();
     data_0209fc94 = 1;
@@ -1275,7 +1286,12 @@ void Message::func_02033390(int sub) {
     }
 }
 
-/* byte-forced: this function reloads data_0209fc78 at every use;
+/* Draws player arg1's name into a 12-tile, two-row strip: on sub BG0 at row
+   2 * arg0 + 8 when arg2 is 0 (DisplayRecruitTextVS and
+   dScEntry_c::UpdateRecruit fill the recruit list this way), else on main BG3
+   at screen offset arg0 (dScEntry_c::InitResultResources, one per listed
+   player).
+   byte-forced: this function reloads data_0209fc78 at every use;
    decl_common.h spells it plain. The macro expands each use to a deref
    through a cast of its address -- the inner name paints blue and resolves to
    the extern. Measured (#821 r68): without it the function is 0x380 of 0x388. */
@@ -1283,7 +1299,7 @@ void Message::func_02033390(int sub) {
    r68: 0x380 of 0x388 without it.
    Kept (#821 r80): getter tried -> a u8 or int accessor on the three reads is 0x380, as plain. */
 #define data_0209fc78 (*(u8 *)&data_0209fc78)
-void Message::func_02033464(int arg0, int arg1, int arg2) {
+void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
     volatile unsigned short sv0;
     volatile unsigned short sv2;
     volatile int li4;
@@ -1317,7 +1333,7 @@ void Message::func_02033464(int arg0, int arg1, int arg2) {
         MI_CpuFill16(d, sv0, 0x80);
         if (arg1 < 0)
             return;
-        func_02031028(0);
+        LoadPlayerNameVS(0);
         data_0209fc7c = ((256 - data_0209fc88) >> 1);
         n = data_0209fca0;
         data_0209fccc = data_0209fc7c & 7;
@@ -1362,7 +1378,7 @@ void Message::func_02033464(int arg0, int arg1, int arg2) {
         d = (char *)G2_GetBG3ScrPtr() + (arg0 << 1);
         sv2 = 0x2ff;
         MI_CpuFill16(d, sv2, 0x80);
-        func_02031028(0);
+        LoadPlayerNameVS(0);
         n = data_0209fca0;
         data_0209fc7c = 4;
         data_0209fccc = 4;
@@ -1406,7 +1422,10 @@ void Message::func_02033464(int arg0, int arg1, int arg2) {
 }
 #undef data_0209fc78
 
-void Message::func_020337ec(void) {
+/* DisplayRecruitTextVS: clears sub BG0, draws message 0x18 centred and then player 0's
+ * name in the first list row (DrawPlayerNameVS); sole caller is dScEntry_c::EnterRecruit
+ */
+void Message::DisplayRecruitTextVS(void) {
     volatile unsigned short v;
     volatile int z;
     data_0209fc9c = 0;
@@ -1426,10 +1445,14 @@ void Message::func_020337ec(void) {
     data_0209fce8 = 0x18;
     Message_DrawCenteredLineVS(0x280, 0x20);
     data_0209fcdc = data_0209fc78;
-    func_02033464(0, 0, 0);
+    DrawPlayerNameVS(0, 0, 0);
 }
 
-void Message::func_020338b0(int a, int b, short c, int d) {
+/* DisplayMessageVS: sets the VS message id c and clears sub BG0 (0x3000 bytes for messages
+ * 0x13 and 0x15, else 0x2000) before drawing it; callers are dScEntry_c's settings-sync,
+ * quit, rematch and course-select entries
+ */
+void Message::DisplayMessageVS(int a, int b, short c, int d) {
     int p, s;
     volatile int li0, li1;
     volatile unsigned short ls0, ls1;
@@ -1483,7 +1506,11 @@ void Message::DisplayVsExitText(unsigned short n) {
     Message_DrawCenteredLineVS(0x1c0, 0x20);
 }
 
-void Message::func_02033a80(int msgID) {
+/* DisplayCenteredMessageVS: sets the VS message id, resets the VS globals and calls
+ * DrawCenteredLinesVS(0xcf, 0x68); the VS twin of DisplayCenteredMessage, and its sole
+ * caller is DisplayOptionsMenuTextVS
+ */
+void Message::DisplayCenteredMessageVS(int msgID) {
     data_0209fce8 = msgID;
     data_0209fc9c = 0;
     ResetGlobalsVS();
@@ -1504,7 +1531,7 @@ void Message::DisplayOptionsMenuTextVS(s16 arg) {
     s = (u32)G2S_GetBG0ScrPtr();
     ls = 0x2ff;
     MI_CpuFill16((void *)s, ls, 0x800);
-    func_02033a80(arg);
+    DisplayCenteredMessageVS(arg);
     data_0209fce8 = 0xc;
     data_0209fcb0 = 1;
     DrawCenteredLinesVS(0x18f, 0x28);
@@ -1515,8 +1542,11 @@ void Message::DisplayOptionsMenuTextVS(s16 arg) {
     Message_DrawCenteredLineVS(0x280, 0x20);
 }
 
+/* DisplayControlSettingsTextVS: clears sub BG0 and lays out the VS message param0 line by
+ * line; sole caller is dScEntry_c::EnterControlSettings (message 5)
+ */
 /* n holds the line's character count, a u8 like data_0209fc88 it is read from. */
-void Message::func_02033bb8(int param0) {
+void Message::DisplayControlSettingsTextVS(int param0) {
     volatile int li;
     volatile unsigned short sv;
     u8 n;
@@ -1703,7 +1733,7 @@ void Message_DrawLineBG2VS(void) {
         li = 0;
         MI_CpuFill32((void *)p, li, n);
     }
-    Message::func_020318a4(1);
+    Message::DrawGlyphRunVS(1);
     data_0209fcdc = data_0209fcdc + (u8)(((data_0209fc88 + 7) / 8) << 1);
 }
 
@@ -1736,7 +1766,7 @@ extern "C" void Message_DrawCenteredLineVS(int mapPos, int width) {
         scr[i] = data_0209fc78 + 0x200 + i;
         (&scr[i])[32] = data_0209fc78 + 0x200 + (data_0209fc88 + 7) / 8 + i;
     }
-    Message::func_020318a4(0);
+    Message::DrawGlyphRunVS(0);
     data_0209fc78 = data_0209fc78 + (u8)(((data_0209fc88 + 7) / 8) << 1);
 }
 

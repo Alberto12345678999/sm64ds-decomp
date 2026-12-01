@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x02030fa8..0x02034a78, 35 function(s), gapless in config/arm9/delinks.txt.",
-    "VS TWIN: 0x02030fa8..0x02034a78 is the Message text code compiled a second time for the VS build. Masking relocated words, nine functions are word-identical to their single-player twins at the same relative order: GetLanguageIndex->GetLanguageIndexVS, Message::AddChoice->Message::AddChoiceVS, Message::AddCharPair->Message::AddCharPairVS, Message::AddChar->Message::AddCharVS, Message::LayoutLine->Message::LayoutLineVS, Message::SetTextGlobals->Message::SetTextGlobalsVS, func_0201cfb8->func_02033a80, Message_DrawLineBG2->Message_DrawLineBG2VS, Message_DrawCenteredLine->Message_DrawCenteredLineVS. The rest are VS-specific variants (other sizes) in the same order.",
+    "VS TWIN: 0x02030fa8..0x02034a78 is the Message text code compiled a second time for the VS build. Masking relocated words, nine functions are word-identical to their single-player twins at the same relative order: GetLanguageIndex->GetLanguageIndexVS, Message::AddChoice->Message::AddChoiceVS, Message::AddCharPair->Message::AddCharPairVS, Message::AddChar->Message::AddCharVS, Message::LayoutLine->Message::LayoutLineVS, Message::SetTextGlobals->Message::SetTextGlobalsVS, Message::DisplayCenteredMessage->Message::DisplayCenteredMessageVS, Message_DrawLineBG2->Message_DrawLineBG2VS, Message_DrawCenteredLine->Message_DrawCenteredLineVS. The rest are VS-specific variants (other sizes) in the same order.",
     "TOP EDGE: src/unnamed/arm9/0203/func_02030e4c.c (0x02030e4c..0x02030fa8) ends where the run begins; neither it nor any shard below it has a masked twin in the single-player text code, and GetLanguageIndexVS (twin of GetLanguageIndex) is the first. BOTTOM EDGE: src/game/stages/d_s_mb.cpp begins at 0x02034a78, a different class TU."
   ],
   "sections": [
@@ -829,7 +829,7 @@
       "ordinal": 0
     },
     {
-      "symbol": "_ZN7Message13func_02031028Ei",
+      "symbol": "_ZN7Message16LoadPlayerNameVSEi",
       "address": "0x02031028",
       "size": "0x0000012c",
       "legacy_source": "src/unnamed/arm9/0203/func_02031028.c",
@@ -864,14 +864,14 @@
       "ordinal": 5
     },
     {
-      "symbol": "_ZN7Message13func_020316d8EiijPv",
+      "symbol": "_ZN7Message11BlitGlyphVSEiijPv",
       "address": "0x020316d8",
       "size": "0x000001cc",
       "legacy_source": "src/unnamed/arm9/0203/func_020316d8.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN7Message13func_020318a4Ei",
+      "symbol": "_ZN7Message14DrawGlyphRunVSEi",
       "address": "0x020318a4",
       "size": "0x00000158",
       "legacy_source": "src/unnamed/arm9/0203/func_020318a4.c",
@@ -927,49 +927,49 @@
       "ordinal": 14
     },
     {
-      "symbol": "_ZN7Message13func_02032f54Ev",
+      "symbol": "_ZN7Message19UpdateOpenMessageVSEv",
       "address": "0x02032f54",
       "size": "0x00000048",
       "legacy_source": "src/unnamed/arm9/0203/func_02032f54.c",
       "ordinal": 15
     },
     {
-      "symbol": "_ZN7Message13func_02032f9cEi",
+      "symbol": "_ZN7Message19DisplayWinnerTextVSEi",
       "address": "0x02032f9c",
       "size": "0x00000260",
       "legacy_source": "src/unnamed/arm9/0203/func_02032f9c.c",
       "ordinal": 16
     },
     {
-      "symbol": "_ZN7Message13func_020331fcEiii",
+      "symbol": "_ZN7Message19DisplayPlayerNameVSEiii",
       "address": "0x020331fc",
       "size": "0x00000194",
       "legacy_source": "src/unnamed/arm9/0203/func_020331fc.c",
       "ordinal": 17
     },
     {
-      "symbol": "_ZN7Message13func_02033390Ei",
+      "symbol": "_ZN7Message16ClearTextLayerVSEi",
       "address": "0x02033390",
       "size": "0x000000d4",
       "legacy_source": "src/unnamed/arm9/0203/func_02033390.cpp",
       "ordinal": 18
     },
     {
-      "symbol": "_ZN7Message13func_02033464Eiii",
+      "symbol": "_ZN7Message16DrawPlayerNameVSEiii",
       "address": "0x02033464",
       "size": "0x00000388",
       "legacy_source": "src/unnamed/arm9/0203/func_02033464.c",
       "ordinal": 19
     },
     {
-      "symbol": "_ZN7Message13func_020337ecEv",
+      "symbol": "_ZN7Message20DisplayRecruitTextVSEv",
       "address": "0x020337ec",
       "size": "0x000000c4",
       "legacy_source": "src/unnamed/arm9/0203/func_020337ec.c",
       "ordinal": 20
     },
     {
-      "symbol": "_ZN7Message13func_020338b0Eiisi",
+      "symbol": "_ZN7Message16DisplayMessageVSEiisi",
       "address": "0x020338b0",
       "size": "0x00000110",
       "legacy_source": "src/unnamed/arm9/0203/func_020338b0.cpp",
@@ -983,7 +983,7 @@
       "ordinal": 22
     },
     {
-      "symbol": "_ZN7Message13func_02033a80Ei",
+      "symbol": "_ZN7Message24DisplayCenteredMessageVSEi",
       "address": "0x02033a80",
       "size": "0x00000060",
       "legacy_source": "src/unnamed/arm9/0203/func_02033a80.c",
@@ -997,7 +997,7 @@
       "ordinal": 24
     },
     {
-      "symbol": "_ZN7Message13func_02033bb8Ei",
+      "symbol": "_ZN7Message28DisplayControlSettingsTextVSEi",
       "address": "0x02033bb8",
       "size": "0x00000298",
       "legacy_source": "src/unnamed/arm9/0203/func_02033bb8.c",

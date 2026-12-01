@@ -29,7 +29,7 @@ LINKED     ███████████████████████
 
 <!-- data:start -->
 ```
-DATA       ████████████████████████░░░░░░  80.1%   15,946 / 19,902
+DATA       ████████████████████████░░░░░░  81.3%   16,176 / 19,902
 ```
 
 Data progress: [notes/data-tracking.md](notes/data-tracking.md).

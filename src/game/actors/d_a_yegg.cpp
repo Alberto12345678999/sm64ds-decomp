@@ -134,7 +134,6 @@ extern SharedFilePtr *data_ov002_021000a0[];
    ov079's function there is daBtn_c's hit reaction, which takes the body and
    the actor that hit it -- the call's (actor, egg). */
 extern int Math_Function_0203b14c(void *ptr, int target, int rate, int limit, int step);
-extern int func_ov002_020cf700(void *g);
 }
 
 /* One native destructor definition emits both ROM variants. D1 is one vtable
@@ -230,7 +229,7 @@ void daYegg_c::HandleWallHit(int arg) {
     }
     if (!IsActorID(actor, ACTOR_BATAN) && !IsActorID(actor, ACTOR_BATANKING))
         return;
-    ((daBtn_c *)actor)->func_ov079_02123804(this);
+    ((daBtn_c *)actor)->OnHitByEgg(this);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -357,7 +356,7 @@ void daYegg_c::EnterDrop() {
 /* State 2 (WOBBLE), execute. While mWobbling is set it steps the X and Z tilt
  * (mAngle.x, mAngle.z) toward 0 by 0x400 a frame (a 64th of a turn) and clears
  * mWobbling once the X tilt and the Y angle are both 0. Otherwise it asks
- * func_ov002_020d5f98 about the daPly_c; on a yes, it sets the tilt from
+ * GetEggWobble about the daPly_c; on a yes, it sets the tilt from
  * the answer (b times two entries of the s16 table at 0x021000a8, indexed by
  * a*2) and sets mWobbling. Then, every frame: destroys the egg if
  * IsInsideEgg says no for the daPly_c, clears and updates the
@@ -373,7 +372,7 @@ void daYegg_c::ExecuteWobble() {
         }
     } else {
         unsigned char a, b;
-        if (mPlayer->func_ov002_020d5f98(&a, &b)) {
+        if (mPlayer->GetEggWobble(&a, &b)) {
             unsigned char ip;
             a = a * 2;
             ip = a;
