@@ -31,6 +31,7 @@ enum daMip_c_AssetId {
 };
 
 #include "daMip_c.h"
+#include "SpawnInfo.h"
 #include "common.h"
 #include "SharedFilePtr.h"
 #include "daPly_c.h"
@@ -61,7 +62,6 @@ int SurfaceInfo_TestFlag0x20(int *);
 
 /* maths and the still-unnamed helpers */
 extern "C" int AngleDiff(int, int);
-extern "C" void MTX_Concat33(void *, void *, void *);
 u8 NumStars(void);
 extern "C" int func_02013890(int, int);
 void func_02013944(void);
@@ -1000,7 +1000,7 @@ void daMip_c::RenderMirrorImage()
     saved = mAnmModel.mat4x3;
     mAnmModel.mat4x3.t.x = 0x421800 - mAnmModel.mat4x3.t.x;
     func_0203c178(&gScratchMtx, -0x1000, 0x1000, 0x1000);
-    MTX_Concat33(&mAnmModel.mat4x3, &gScratchMtx, &mAnmModel.mat4x3);
+    MTX_Concat33(&mAnmModel.mat4x3.r, &gScratchMtx.r, &mAnmModel.mat4x3.r);
     mAnmModel.ClearMaterialFlags(0x80);
     mAnmModel.SetMaterialFlags(0x40);
     mAnmModel.dExtAnmModel_c::Render(&mScale);
@@ -1334,6 +1334,10 @@ s32 daMip_c::OnYoshiTryEat() {
 daMip_c *daMip_c_classInit(void) {
     return new daMip_c();
 }
+
+/* MIP registry row at 0x021300d4. */
+extern "C" SpawnInfo<daMip_c> g_profile_MIP = {
+    daMip_c_classInit, 0x00bb, 0x0053, 0x00008282, 0x00064000, 0x000c8000, 0x01000000, 0x01000000};
 
 /* Static-init globals (was the handwritten __sinit_ov085_0212f5ec shard).
  * Definition order is the retail initializer's construction order: the two

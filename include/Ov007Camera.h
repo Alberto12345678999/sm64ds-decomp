@@ -17,14 +17,17 @@
  * - func_ov007_020bff38 steps the three tweens while their `tweening` bits
  *   are set.
  *
+ * eye and target are VecFx32 because each is a vector tween's `out`
+ * (Ov007Tween.h); up goes to G3i_LookAt_ beside them.
+ *
  * word00, half34, wordCC and wordD0 are written only by
  * func_ov007_020c0128; no reader names them. */
 typedef struct Ov007Camera {
     int word00;               /* 0x00: cleared on reset; no reader found */
     unsigned int tweening;    /* 0x04: bit 0 eye, bit 1 target, bit 2 distance */
-    Vector3 eye;              /* 0x08 */
-    Vector3 target;           /* 0x14 */
-    Vector3 up;               /* 0x20 */
+    VecFx32 eye;              /* 0x08 */
+    VecFx32 target;           /* 0x14 */
+    VecFx32 up;               /* 0x20 */
     int distance;             /* 0x2c */
     unsigned short elevation; /* 0x30 */
     unsigned short azimuth;   /* 0x32 */
@@ -34,7 +37,7 @@ typedef struct Ov007Camera {
     Ov007VecTween *targetTween; /* 0x3c: func_ov007_020c8f64, bound to target */
     Ov007Tween *distanceTween;  /* 0x40: func_ov007_020c908c, bound to distance */
     Matrix4x3 viewMatrix;       /* 0x44 */
-    int projMatrix[16];         /* 0x74: a 4x4 */
+    MtxFx44 projMatrix;         /* 0x74 */
     int scaleW;                 /* 0xb4: PerspectiveW_'s scale */
     /* 0xb8..0xbb: the screen rectangle in pixels; func_ov007_020c0128 sets
      * the whole 256x192 screen, func_ov007_020c510c unprojects its corners,

@@ -1537,7 +1537,7 @@ void Camera_UpdateMatrices(MgCamera *camera) {
     up.y = 0x1000;
     up.z = 0;
 
-    VEC_Subtract(&camera->mLookAt, &camera->mPos, (VecFx32 *)&forward);
+    VEC_Subtract(&camera->mLookAt, &camera->mPos, &forward);
     if (NormalizeVec3IfNonZero(&forward)) {
         func_0203cebc(&scratch0, &right, &forward, &up);
         if (NormalizeVec3IfNonZero(&right)) {
@@ -1550,7 +1550,7 @@ void Camera_UpdateMatrices(MgCamera *camera) {
     }
 
     G3i_PerspectiveW_(FX_SinIdx(camera->mFovAngle >> 4), FX_CosIdx(camera->mFovAngle >> 4), 0x1555,
-                      0x1000, 0x1388000, 0x1000, 1, (Matrix4x3 *)camera->mProjMtx);
+                      0x1000, 0x1388000, 0x1000, 1, &camera->mProjMtx);
 
     G3i_LookAt_(&camera->mPos, &up, &camera->mLookAt, true, &camera->mViewMtx);
 

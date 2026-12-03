@@ -16,11 +16,13 @@
 #define MGCAMERA_H
 #include "types.h"
 #include "nitro/fx/fx.h"
+#include "math/Matrix.h"
 
-/* The members are the SDK's plain VecFx32 and MtxFx43, not the game's Vector3
-   and Matrix4x3, which declare destructors (Matrix4x3 through its Vector3).
-   A destructor would make dScMgD3DBase_c tear its two cameras down with
-   __cxa_vec_cleanup, and the ROM's destructors do not. The constructor is
+/* The vectors are the SDK's plain VecFx32, not the game's Vector3, which
+   declares a destructor. A destructor would make dScMgD3DBase_c tear its two
+   cameras down with __cxa_vec_cleanup, and the ROM's destructors do not.
+   mViewMtx is an MtxFx43, the SDK's name for the game's Matrix4x3, which has
+   no destructor. The constructor is
    real: the D3D factories step through both elements, which is what an array
    of a class with an empty inline constructor compiles to. */
 struct MgCamera {
@@ -31,7 +33,7 @@ struct MgCamera {
     MtxFx43 mViewMtx; /* 0x00 */
     u8 pad_30[0x30];  /* 0x30 */
     /* G3i_PerspectiveW_ writes all sixteen words. */
-    fx32 mProjMtx[4][4]; /* 0x60 */
+    MtxFx44 mProjMtx;    /* 0x60 */
     VecFx32 mLookAt;     /* 0xa0 */
     VecFx32 mPos;        /* 0xac */
     /* Loaded with ldrsh; >> 4 indexes the sine/cosine table. */

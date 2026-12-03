@@ -27,6 +27,11 @@
       "end": "0x0212fdfc"
     },
     {
+      "name": ".data",
+      "start": "0x021300bc",
+      "end": "0x02130174"
+    },
+    {
       "name": ".bss",
       "start": "0x021305ac",
       "end": "0x0213071c"
@@ -276,7 +281,35 @@
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail; the other five .ctor words belong to the remaining shards"
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "_ZTS7daMip_c",
+      "address": "0x021300bc",
+      "size": "0x9",
+      "evidence": "RTTI name string 7daMip_c"
+    },
+    {
+      "symbol": "_ZTI7daMip_c",
+      "address": "0x021300c8",
+      "size": "0xc",
+      "evidence": "single-inheritance RTTI record; base is dEnemyBase_c"
+    },
+    {
+      "symbol": "g_profile_MIP",
+      "address": "0x021300d4",
+      "size": "0x1c",
+      "binding": "STB_GLOBAL",
+      "evidence": "typed actor profile; factory is daMip_c_classInit, behavior priority 0xbb"
+    },
+    {
+      "symbol": "_ZTV7daMip_c",
+      "address": "0x021300f8",
+      "emitted_storage_address": "0x021300f0",
+      "address_point_bias": "0x8",
+      "size": "0x84",
+      "evidence": "compiler vtable storage includes the two-word ABI preamble; the public address point stays 0x021300f8"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov085_021305ac",
@@ -477,59 +510,59 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@1762",
+      "from": "@1701",
       "to": "@1500",
-      "evidence": "mwcc numbers this registration node @1613 per TU and the fleet already defines a global @1613, so the scratch link would multiply-define it; re-keyed from @1661 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1642 to @1633 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1633 to @1628 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1628 to @1569 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1569 to @1566 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1567 to @1656 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1656 to @1687 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1687 to @1686 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1686 to @1688 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1688 to @1801 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1801 to @1798 after the daMip_cSelf shadow typedef was retired (#821 r43) (measured from the compiled object). Re-keyed from @1801 to @1757 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1757 to @1736 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1736 to @1735 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1737 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1741 to @1833 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1833 to @1831 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1831 to @1762 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers this registration node @1613 per TU and the fleet already defines a global @1613, so the scratch link would multiply-define it; re-keyed from @1661 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1642 to @1633 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1633 to @1628 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1628 to @1569 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1569 to @1566 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1567 to @1656 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1656 to @1687 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1687 to @1686 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1686 to @1688 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1688 to @1801 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1801 to @1798 after the daMip_cSelf shadow typedef was retired (#821 r43) (measured from the compiled object). Re-keyed from @1801 to @1757 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1757 to @1736 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1736 to @1735 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1737 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1741 to @1833 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1833 to @1831 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1831 to @1762 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1762 to @1722 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1722 to @1704 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1704 to @1701 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1763",
+      "from": "@1702",
       "to": "@1501",
-      "evidence": "mwcc numbers this registration node @1614 per TU and the fleet already defines a global @1614, so the scratch link would multiply-define it; re-keyed from @1662 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1643 to @1634 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1634 to @1629 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1629 to @1570 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1570 to @1567 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1568 to @1657 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1657 to @1688 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1688 to @1687 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1687 to @1689 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1689 to @1802 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1802 to @1758 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1758 to @1737 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1737 to @1736 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1738 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1742 to @1834 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1834 to @1832 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1832 to @1763 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers this registration node @1614 per TU and the fleet already defines a global @1614, so the scratch link would multiply-define it; re-keyed from @1662 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1643 to @1634 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1634 to @1629 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1629 to @1570 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1570 to @1567 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1568 to @1657 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1657 to @1688 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1688 to @1687 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1687 to @1689 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1689 to @1802 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1802 to @1758 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1758 to @1737 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1737 to @1736 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1738 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1742 to @1834 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1834 to @1832 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1832 to @1763 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1763 to @1723 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1723 to @1705 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1705 to @1702 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1764",
+      "from": "@1703",
       "to": "@1502",
-      "evidence": "mwcc numbers this registration node @1615 per TU and the fleet already defines a global @1615, so the scratch link would multiply-define it; re-keyed from @1663 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1644 to @1635 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1635 to @1630 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1630 to @1571 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1571 to @1568 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1569 to @1658 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1658 to @1689 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1689 to @1688 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1688 to @1690 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1690 to @1803 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1803 to @1759 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1759 to @1738 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1738 to @1737 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1739 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1743 to @1835 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1835 to @1833 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1833 to @1764 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers this registration node @1615 per TU and the fleet already defines a global @1615, so the scratch link would multiply-define it; re-keyed from @1663 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1644 to @1635 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1635 to @1630 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1630 to @1571 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1571 to @1568 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1569 to @1658 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1658 to @1689 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1689 to @1688 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1688 to @1690 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1690 to @1803 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1803 to @1759 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1759 to @1738 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1738 to @1737 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1739 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1743 to @1835 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1835 to @1833 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1833 to @1764 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1764 to @1724 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1724 to @1706 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1706 to @1703 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1765",
+      "from": "@1704",
       "to": "@1503",
-      "evidence": "mwcc numbers this registration node @1616 per TU and the fleet already defines a global @1616, so the scratch link would multiply-define it; re-keyed from @1664 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1645 to @1636 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1636 to @1631 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1631 to @1572 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1572 to @1569 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1570 to @1659 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1659 to @1690 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1690 to @1689 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1689 to @1691 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1691 to @1804 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1804 to @1760 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1760 to @1739 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1739 to @1738 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1740 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1744 to @1836 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1836 to @1834 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1834 to @1765 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers this registration node @1616 per TU and the fleet already defines a global @1616, so the scratch link would multiply-define it; re-keyed from @1664 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1645 to @1636 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1636 to @1631 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1631 to @1572 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1572 to @1569 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1570 to @1659 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1659 to @1690 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1690 to @1689 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1689 to @1691 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1691 to @1804 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1804 to @1760 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1760 to @1739 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1739 to @1738 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1740 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1744 to @1836 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1836 to @1834 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1834 to @1765 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1765 to @1725 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1725 to @1707 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1707 to @1704 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1766",
+      "from": "@1705",
       "to": "@1504",
-      "evidence": "mwcc numbers this registration node @1617 per TU and the fleet already defines a global @1617, so the scratch link would multiply-define it; re-keyed from @1665 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1646 to @1637 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1637 to @1632 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1632 to @1573 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1573 to @1570 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1571 to @1660 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1660 to @1691 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1691 to @1690 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1690 to @1692 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1692 to @1805 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1805 to @1761 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1761 to @1740 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1740 to @1739 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1741 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1745 to @1837 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1837 to @1835 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1835 to @1766 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers this registration node @1617 per TU and the fleet already defines a global @1617, so the scratch link would multiply-define it; re-keyed from @1665 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1646 to @1637 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1637 to @1632 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1632 to @1573 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1573 to @1570 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1571 to @1660 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1660 to @1691 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1691 to @1690 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1690 to @1692 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1692 to @1805 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1805 to @1761 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1761 to @1740 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1740 to @1739 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1741 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1745 to @1837 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1837 to @1835 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1835 to @1766 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1766 to @1726 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1726 to @1708 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1708 to @1705 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1767",
+      "from": "@1706",
       "to": "@1505",
-      "evidence": "mwcc numbers this registration node @1618 per TU and the fleet already defines a global @1618, so the scratch link would multiply-define it; re-keyed from @1666 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1647 to @1638 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1638 to @1633 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1633 to @1574 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1574 to @1571 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1572 to @1661 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1661 to @1692 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1692 to @1691 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1691 to @1693 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1693 to @1806 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1806 to @1762 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1762 to @1741 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1741 to @1740 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1742 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1746 to @1838 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1838 to @1836 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1836 to @1767 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers this registration node @1618 per TU and the fleet already defines a global @1618, so the scratch link would multiply-define it; re-keyed from @1666 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1647 to @1638 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1638 to @1633 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1633 to @1574 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1574 to @1571 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1572 to @1661 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1661 to @1692 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1692 to @1691 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1691 to @1693 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1693 to @1806 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1806 to @1762 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1762 to @1741 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1741 to @1740 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1742 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1746 to @1838 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1838 to @1836 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1836 to @1767 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1767 to @1727 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1727 to @1709 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1709 to @1706 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1768",
+      "from": "@1707",
       "to": "@1506",
-      "evidence": "mwcc numbers this registration node @1619 per TU and the fleet already defines a global @1619, so the scratch link would multiply-define it; re-keyed from @1667 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1648 to @1639 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1639 to @1634 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1634 to @1575 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1575 to @1572 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1573 to @1662 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1662 to @1693 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1693 to @1692 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1692 to @1694 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1694 to @1807 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1807 to @1763 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1763 to @1742 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1742 to @1741 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1743 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1747 to @1839 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1839 to @1837 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1837 to @1768 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers this registration node @1619 per TU and the fleet already defines a global @1619, so the scratch link would multiply-define it; re-keyed from @1667 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1648 to @1639 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1639 to @1634 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1634 to @1575 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1575 to @1572 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1573 to @1662 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1662 to @1693 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1693 to @1692 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1692 to @1694 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1694 to @1807 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1807 to @1763 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1763 to @1742 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1742 to @1741 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1743 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1747 to @1839 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1839 to @1837 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1837 to @1768 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1768 to @1728 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1728 to @1710 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1710 to @1707 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1770",
+      "from": "@1709",
       "to": "@1507",
-      "evidence": "mwcc numbers this registration node @1620 per TU and the fleet already defines a global @1620, so the scratch link would multiply-define it; re-keyed from @1668 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1649 to @1640 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1640 to @1635 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1635 to @1576 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1576 to @1573 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1574 to @1663 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1663 to @1694 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1694 to @1693 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1693 to @1695 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1695 to @1808 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1808 to @1764 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1764 to @1744 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1744 to @1743 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1745 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1749 to @1841 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1841 to @1839 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1839 to @1770 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers this registration node @1620 per TU and the fleet already defines a global @1620, so the scratch link would multiply-define it; re-keyed from @1668 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1649 to @1640 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1640 to @1635 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1635 to @1576 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1576 to @1573 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1574 to @1663 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1663 to @1694 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1694 to @1693 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1693 to @1695 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1695 to @1808 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1808 to @1764 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1764 to @1744 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1744 to @1743 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1745 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1749 to @1841 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1841 to @1839 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1839 to @1770 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1770 to @1730 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1730 to @1712 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1712 to @1709 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1773",
+      "from": "@1712",
       "to": "@1508",
-      "evidence": "mwcc numbers this registration node @1621 per TU and the fleet already defines a global @1621, so the scratch link would multiply-define it; re-keyed from @1669 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1650 to @1641 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1641 to @1636 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1636 to @1577 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1577 to @1574 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1575 to @1664 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1664 to @1695 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1695 to @1694 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1694 to @1696 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1696 to @1809 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1809 to @1765 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1765 to @1747 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1747 to @1746 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1748 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1752 to @1844 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1844 to @1842 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1842 to @1773 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers this registration node @1621 per TU and the fleet already defines a global @1621, so the scratch link would multiply-define it; re-keyed from @1669 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1650 to @1641 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1641 to @1636 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1636 to @1577 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1577 to @1574 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1575 to @1664 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1664 to @1695 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1695 to @1694 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1694 to @1696 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1696 to @1809 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1809 to @1765 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1765 to @1747 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1747 to @1746 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1748 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1752 to @1844 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1844 to @1842 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1842 to @1773 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1773 to @1733 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1733 to @1715 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1715 to @1712 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1776",
+      "from": "@1715",
       "to": "@1509",
-      "evidence": "mwcc numbers this registration node @1622 per TU and the fleet already defines a global @1622, so the scratch link would multiply-define it; re-keyed from @1670 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1651 to @1642 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1642 to @1637 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1637 to @1578 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1578 to @1575 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1576 to @1665 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1665 to @1696 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1696 to @1695 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1695 to @1697 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1697 to @1810 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1810 to @1766 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1766 to @1750 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1750 to @1749 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1751 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1755 to @1847 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1847 to @1845 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1845 to @1776 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers this registration node @1622 per TU and the fleet already defines a global @1622, so the scratch link would multiply-define it; re-keyed from @1670 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1651 to @1642 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1642 to @1637 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1637 to @1578 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1578 to @1575 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1576 to @1665 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1665 to @1696 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1696 to @1695 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1695 to @1697 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1697 to @1810 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1810 to @1766 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1766 to @1750 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1750 to @1749 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1751 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1755 to @1847 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1847 to @1845 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1845 to @1776 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1776 to @1736 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1736 to @1718 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1718 to @1715 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1779",
+      "from": "@1718",
       "to": "@1510",
-      "evidence": "mwcc numbers this registration node @1623 per TU and the fleet already defines a global @1623, so the scratch link would multiply-define it; re-keyed from @1671 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1652 to @1643 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1643 to @1638 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1638 to @1579 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1579 to @1576 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1577 to @1666 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1666 to @1697 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1697 to @1696 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1696 to @1698 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1698 to @1811 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1811 to @1808 after the daMip_cSelf shadow typedef was retired (#821 r43) (measured from the compiled object). Re-keyed from @1811 to @1767 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1767 to @1753 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1753 to @1752 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1754 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1758 to @1850 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1850 to @1848 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1848 to @1779 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers this registration node @1623 per TU and the fleet already defines a global @1623, so the scratch link would multiply-define it; re-keyed from @1671 after this TU's local matrix-copy twin was retired (#4570). Re-keyed from @1652 to @1643 when nine function-local POD vector twins (six of them named Vector3) were respelled as VecFx32 (#4570). Re-keyed from @1643 to @1638 when the mStateFlags/mTargetAngY/mEatenTimer pointer-local and launder writes became compound assignments (#821). Re-keyed from @1638 to @1579 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1579 to @1576 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1577 to @1666 when Behavior's two volatile scratch triples became Vector3 copies of mPos (#821) (measured from the compiled object: same .bss section order, size 0xc, local object). Re-keyed from @1666 to @1697 when #5489's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1697 to @1696 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1696 to @1698 StateFleeMain's pos became an outer Vector3 (#821 r20) (measured from the compiled object). Re-keyed from @1698 to @1811 after mIdlePos became a Vector3 member and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @1811 to @1808 after the daMip_cSelf shadow typedef was retired (#821 r43) (measured from the compiled object). Re-keyed from @1811 to @1767 when the V3Blk block-copy wrapper gave way to a VecFx32 copy-init of the player's mPos (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @1767 to @1753 when the four coined MipVec3 carry-offset globals became one Vector3[4] and the coined struct went away (#821 r77) (paired by __sinit relocation slot: same registration call, same .bss size and binding). Re-keyed from @1753 to @1752 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1754 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1758 to @1850 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the block-scope data_020a0e68 copies, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1850 to @1848 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1848 to @1779 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1779 to @1739 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1739 to @1721 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1721 to @1718 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "symbol_binding_rewrites": [
@@ -1312,6 +1345,366 @@
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305ac"
+    },
+    {
+      "section": ".data",
+      "source": "0x021300c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x021300cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS7daMip_c",
+      "addend": 0,
+      "target_module": "ov085",
+      "target_address": "0x021300bc"
+    },
+    {
+      "section": ".data",
+      "source": "0x021300d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI12dEnemyBase_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x021081c0"
+    },
+    {
+      "section": ".data",
+      "source": "0x021300d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z17daMip_c_classInitv",
+      "addend": 0,
+      "target_module": "ov085",
+      "target_address": "0x0212cc2c"
+    },
+    {
+      "section": ".data",
+      "source": "0x021300f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI7daMip_c",
+      "addend": 0,
+      "target_module": "ov085",
+      "target_address": "0x021300c8"
+    },
+    {
+      "section": ".data",
+      "source": "0x021300f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daMip_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov085",
+      "target_address": "0x0212c7fc"
+    },
+    {
+      "section": ".data",
+      "source": "0x021300fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011268"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130100",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011244"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130104",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daMip_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov085",
+      "target_address": "0x0212c004"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130108",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011220"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213010c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011214"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130110",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daMip_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov085",
+      "target_address": "0x0212c230"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130114",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fd4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130118",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fc8"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213011c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daMip_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov085",
+      "target_address": "0x0212c074"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130120",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f78"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130124",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130128",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daMip_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "ov085",
+      "target_address": "0x0212c070"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213012c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130130",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130134",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130138",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daMip_cD1Ev",
+      "addend": 0,
+      "target_module": "ov085",
+      "target_address": "0x0212a6d4"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213013c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daMip_cD0Ev",
+      "addend": 0,
+      "target_module": "ov085",
+      "target_address": "0x0212a724"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130140",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daMip_c13OnYoshiTryEatEv",
+      "addend": 0,
+      "target_module": "ov085",
+      "target_address": "0x0212cc18"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130144",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010154"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130148",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c9Virtual50Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201014c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213014c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010148"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130150",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010144"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130154",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010140"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130158",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnKickedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201013c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213015c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnPushedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010138"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130160",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010134"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130164",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010130"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130168",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201012c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213016c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010124"
+    },
+    {
+      "section": ".data",
+      "source": "0x02130170",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020100dc"
     }
   ],
   "notes": [
@@ -1469,7 +1862,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -1501,6 +1894,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x021300bc",
+          "end": "0x02130174",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x021305ac",
           "end": "0x0213071c",
@@ -1509,7 +1909,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 65
+          "LICENSED": 66
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -1536,11 +1936,23 @@
             ]
           },
           {
+            "section": ".data",
+            "original": [
+              68,
+              98,
+              100,
+              101
+            ],
+            "desired": [
+              100,
+              101,
+              68,
+              98
+            ]
+          },
+          {
             "section": ".bss",
             "original": [
-              67,
-              68,
-              69,
               70,
               71,
               72,
@@ -1572,23 +1984,23 @@
             ],
             "desired": [
               97,
-              76,
-              72,
-              80,
-              78,
-              74,
-              68,
-              70,
-              67,
-              69,
+              79,
+              75,
+              83,
+              81,
+              77,
               71,
               73,
-              75,
-              77,
-              79,
-              81,
-              83,
+              70,
+              72,
+              74,
+              76,
+              78,
+              80,
+              82,
+              84,
               85,
+              86,
               87,
               90,
               91,
@@ -1598,9 +2010,6 @@
               94,
               89,
               95,
-              82,
-              84,
-              86,
               88
             ]
           }
@@ -1608,11 +2017,29 @@
         "objisolate": {
           "reordered": [
             {
+              "section": ".data",
+              "original": [
+                68,
+                98,
+                100,
+                101
+              ],
+              "desired": [
+                100,
+                101,
+                68,
+                98
+              ],
+              "slots": [
+                68,
+                98,
+                100,
+                101
+              ]
+            },
+            {
               "section": ".bss",
               "original": [
-                67,
-                68,
-                69,
                 70,
                 71,
                 72,
@@ -1644,23 +2071,23 @@
               ],
               "desired": [
                 97,
-                76,
-                72,
-                80,
-                78,
-                74,
-                68,
-                70,
-                67,
-                69,
+                79,
+                75,
+                83,
+                81,
+                77,
                 71,
                 73,
-                75,
-                77,
-                79,
-                81,
-                83,
+                70,
+                72,
+                74,
+                76,
+                78,
+                80,
+                82,
+                84,
                 85,
+                86,
                 87,
                 90,
                 91,
@@ -1670,15 +2097,9 @@
                 94,
                 89,
                 95,
-                82,
-                84,
-                86,
                 88
               ],
               "slots": [
-                67,
-                68,
-                69,
                 70,
                 71,
                 72,
@@ -1710,9 +2131,9 @@
               ]
             }
           ],
-          "symbolIndices": 31,
+          "symbolIndices": 32,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 3,
           "error": null
         },
         "errors": null
@@ -1735,27 +2156,6 @@
       "symbol": "_ZN7daMip_cD2Ev",
       "disposition": "deadstrip",
       "reason": "mwccarm emits the base-object destructor beside the licensed D1/D0 pair. The cartridge has no D2 for this class -- ov085 runs D1 at 0x0212a6d4 straight into D0 at 0x0212a724 and then into TestWaterBelow at 0x0212a788, with no third variant anywhere in the image -- so there is no configured home and no surviving relocation references it."
-    },
-    {
-      "symbol": "_ZTV7daMip_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov085",
-      "canonical_address": "0x021300f8",
-      "reason": "This TU owns daMip_c's key function -- ~daMip_c is the first virtual declared and its body is out of line here -- so mwcc emits the complete 0x84-byte class vtable storage with its ABI preamble. The cartridge's public address point is ov085:0x021300f8, eight bytes above the start of storage and outside this text-only entry's licensed range, so dsd supplies that ROM data independently. romdata_check applies the measured eight-byte address-point bias and proves every emitted slot and relocation against the cartridge before production isolation discards the copy."
-    },
-    {
-      "symbol": "_ZTI7daMip_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov085",
-      "canonical_address": "0x021300c8",
-      "reason": "this class RTTI record; the canonical cartridge copy remains ROM-gap owned"
-    },
-    {
-      "symbol": "_ZTS7daMip_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov085",
-      "canonical_address": "0x021300bc",
-      "reason": "this class RTTI name; the canonical cartridge copy remains ROM-gap owned. These nine bytes are why the class is spelled daMip_c and not the tree's old coined Rabbit: they read 37 64 61 4d 69 70 5f 63 00, the length-prefixed string \"7daMip_c\"."
     },
     {
       "symbol": "_ZTI12dEnemyBase_c",

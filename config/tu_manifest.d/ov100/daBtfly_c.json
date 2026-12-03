@@ -30,7 +30,7 @@
     {
       "name": ".data",
       "start": "0x02147e20",
-      "end": "0x02147e60"
+      "end": "0x02147f18"
     },
     {
       "name": ".bss",
@@ -208,6 +208,32 @@
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler temporary pointer-to-member descriptor for daBtfly_c::State7; retail first word is 0x02140e44"
+    },
+    {
+      "symbol": "_ZTS9daBtfly_c",
+      "address": "0x02147e60",
+      "size": "0xb",
+      "evidence": "compiler-emitted type name at its configured address"
+    },
+    {
+      "symbol": "_ZTI9daBtfly_c",
+      "address": "0x02147e6c",
+      "size": "0xc",
+      "evidence": "compiler-emitted typeinfo at its configured address"
+    },
+    {
+      "symbol": "_ZTV9daBtfly_c",
+      "address": "0x02147e9c",
+      "size": "0x84",
+      "emitted_storage_address": "0x02147e94",
+      "address_point_bias": "0x8",
+      "evidence": "compiler-emitted vtable; public address is eight bytes after storage"
+    },
+    {
+      "symbol": "g_profile_BUTTERFLY",
+      "address": "0x02147e78",
+      "size": "0x1c",
+      "evidence": "actor profile"
     }
   ],
   "bss": [
@@ -360,7 +386,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -394,7 +420,7 @@
         {
           "section": ".data",
           "start": "0x02147e20",
-          "end": "0x02147e60",
+          "end": "0x02147f18",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -407,7 +433,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 31
+          "LICENSED": 35
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -418,59 +444,67 @@
           {
             "section": ".init",
             "original": [
-              75
+              77
             ],
             "desired": [
-              75
+              77
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              73
+              75
             ],
             "desired": [
-              73
+              75
             ]
           },
           {
             "section": ".data",
             "original": [
-              42,
+              38,
               44,
               46,
               48,
               50,
               52,
               54,
-              56
+              56,
+              58,
+              61,
+              63,
+              64
             ],
             "desired": [
-              52,
-              48,
+              54,
               50,
-              56,
-              44,
-              42,
+              52,
+              58,
               46,
-              54
+              44,
+              48,
+              56,
+              63,
+              64,
+              38,
+              61
             ]
           },
           {
             "section": ".bss",
             "original": [
-              38,
-              39,
               40,
               41,
-              58
+              42,
+              43,
+              60
             ],
             "desired": [
+              43,
               41,
-              39,
-              38,
               40,
-              58
+              42,
+              60
             ]
           }
         ],
@@ -479,64 +513,76 @@
             {
               "section": ".data",
               "original": [
-                42,
+                38,
                 44,
                 46,
                 48,
                 50,
                 52,
                 54,
-                56
+                56,
+                58,
+                61,
+                63,
+                64
               ],
               "desired": [
-                52,
-                48,
+                54,
                 50,
-                56,
-                44,
-                42,
+                52,
+                58,
                 46,
-                54
+                44,
+                48,
+                56,
+                63,
+                64,
+                38,
+                61
               ],
               "slots": [
-                42,
+                38,
                 44,
                 46,
                 48,
                 50,
                 52,
                 54,
-                56
+                56,
+                58,
+                61,
+                63,
+                64
               ]
             },
             {
               "section": ".bss",
               "original": [
-                38,
-                39,
                 40,
                 41,
-                58
+                42,
+                43,
+                60
               ],
               "desired": [
+                43,
                 41,
-                39,
-                38,
                 40,
-                58
+                42,
+                60
               ],
               "slots": [
-                38,
-                39,
                 40,
                 41,
-                58
+                42,
+                43,
+                60
               ]
             }
           ],
-          "symbolIndices": 13,
+          "symbolIndices": 17,
           "sectionLinks": 0,
-          "sectionInfos": 8,
+          "sectionInfos": 11,
           "error": null
         },
         "errors": null
@@ -608,27 +654,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x0208e384",
       "reason": "The out-of-line ~daBtfly_c is this class's key function, so this TU emits the inherited dActor_c type-name string as vague linkage -- emitting one _ZTI drags the whole ancestor chain daBtfly_c -> dActor_c -> dBase_c -> fBase_c. Its canonical arm9 home (0x0208e384) lies outside this entry's claimed .text range 0x02140d80..0x02141ea4, so the cartridge's own record survives and this copy is discarded."
-    },
-    {
-      "symbol": "_ZTS9daBtfly_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov100",
-      "canonical_address": "0x02147e60",
-      "reason": "Key-function emission: the class type-name string '9daBtfly_c' (0xb). The cartridge's own record is at ov100:0x02147e60, inside the ov100 .data range 0x02147e20..0x02148600 and outside this entry's claimed .text range 0x02140d80..0x02141ea4, so the ROM's copy survives and this one is discarded."
-    },
-    {
-      "symbol": "_ZTI9daBtfly_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov100",
-      "canonical_address": "0x02147e6c",
-      "reason": "Key-function emission: companion of the vtable below -- the single-inheritance RTTI record naming dActor_c as the sole base, which is what _ZTV9daBtfly_c - 4 points at in the cartridge. Its canonical ov100 home (0x02147e6c) lies outside this entry's claimed .text range; the cartridge owns the record and this copy is discarded with the vtable."
-    },
-    {
-      "symbol": "_ZTV9daBtfly_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov100",
-      "canonical_address": "0x02147e9c",
-      "reason": "Key-function emission: ~daBtfly_c is the first declared virtual and is written out of line here, so this TU emits daBtfly_c's own vtable as vague linkage (0x84 of compiler storage, which is the ROM's 0x7c of slots plus the two-word offset-to-top/typeinfo preamble the configured address point sits past). Its canonical ov100 home is the address point 0x02147e9c, inside the ov100 .data range and outside this entry's claimed .text range 0x02140d80..0x02141ea4. The cartridge owns the record; this copy is discarded and the surviving vptr store in ~daBtfly_c rebinds to it. NOTE the entry does NOT license this .data: g_profile_BUTTERFLY (ov100:0x02147e78, 0x1c) sits between _ZTI9daBtfly_c and the vtable's storage start at 0x02147e94, and it is emitted by daBtfly_c_classInit (ov100:0x02141ea4), which this TU's evidenced 15-function boundary does not contain -- so the emitted .data cannot be laid down as one interval matching ROM. Licensing it would require folding the factory in first; compare ov070/daBrq_c, whose 19-function boundary does include its classInit and which therefore licenses one contiguous .data span across g_profile_BIRIKYU."
     }
   ],
   "production_mode": "intact-object",
@@ -1004,58 +1029,418 @@
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x0214109c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147e6c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147e70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS9daBtfly_c",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02147e60"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147e74",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI8dActor_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208e390"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147e78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z19daBtfly_c_classInitv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02141ea4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147e98",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI9daBtfly_c",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02147e6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147e9c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9daBtfly_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02141c6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ea0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011268"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ea4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011244"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ea8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9daBtfly_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02141988"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147eac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011220"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147eb0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011214"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147eb4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9daBtfly_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02141a40"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147eb8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fd4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ebc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fc8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ec0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9daBtfly_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021419d4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ec4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f78"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ec8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ecc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9daBtfly_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021419d0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ed0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ed4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ed8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147edc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9daBtfly_cD1Ev",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02140d80"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ee0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9daBtfly_cD0Ev",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02140dd8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ee4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010160"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ee8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010154"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147eec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c9Virtual50Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201014c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ef0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010148"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ef4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010144"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ef8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010140"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147efc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnKickedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201013c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147f00",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnPushedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010138"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147f04",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010134"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147f08",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010130"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147f0c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201012c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147f10",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010124"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147f14",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020100dc"
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@971",
+      "from": "@914",
       "to": "@926",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @905 to @908 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @899 to @943 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @943 to @889 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @889 to @893 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @893 to @887 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @887 to @891 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @891 to @856 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @856 to @853 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @853 to @852 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @854 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @857 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @857 to @935 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @935 to @964 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @964 to @962 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @962 to @971 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @905 to @908 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @899 to @943 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @943 to @889 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @889 to @893 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @893 to @887 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @887 to @891 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @891 to @856 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @856 to @853 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @853 to @852 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @854 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @857 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @857 to @935 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @935 to @964 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @964 to @962 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @962 to @971 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @971 to @934 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @934 to @917 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @917 to @914 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@972",
+      "from": "@915",
       "to": "@927",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @906 to @909 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @900 to @944 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @944 to @890 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @890 to @894 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @894 to @888 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @888 to @892 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @892 to @857 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @857 to @854 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @854 to @853 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @855 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @858 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @858 to @936 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @936 to @965 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @965 to @963 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @963 to @972 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @906 to @909 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @900 to @944 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @944 to @890 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @890 to @894 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @894 to @888 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @888 to @892 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @892 to @857 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @857 to @854 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @854 to @853 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @855 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @858 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @858 to @936 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @936 to @965 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @965 to @963 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @963 to @972 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @972 to @935 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @935 to @918 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @918 to @915 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@974",
+      "from": "@917",
       "to": "@929",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @908 to @911 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @902 to @946 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @946 to @892 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @892 to @896 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @896 to @890 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @890 to @894 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @894 to @859 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @859 to @856 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @856 to @855 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @857 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @860 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @860 to @938 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @938 to @967 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @967 to @965 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @965 to @974 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @908 to @911 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @902 to @946 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @946 to @892 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @892 to @896 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @896 to @890 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @890 to @894 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @894 to @859 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @859 to @856 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @856 to @855 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @857 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @860 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @860 to @938 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @938 to @967 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @967 to @965 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @965 to @974 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @974 to @937 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @937 to @920 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @920 to @917 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@976",
+      "from": "@919",
       "to": "@211",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @910 to @913 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @904 to @948 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @948 to @894 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @894 to @898 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @898 to @892 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @892 to @896 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @896 to @861 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @861 to @858 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @858 to @857 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @859 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @862 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @862 to @940 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @940 to @969 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @969 to @967 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @967 to @976 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @910 to @913 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @904 to @948 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @948 to @894 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @894 to @898 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @898 to @892 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @892 to @896 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @896 to @861 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @861 to @858 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @858 to @857 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @859 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @862 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @862 to @940 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @940 to @969 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @969 to @967 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @967 to @976 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @976 to @939 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @939 to @922 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @922 to @919 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@978",
+      "from": "@921",
       "to": "@212",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @912 to @915 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @906 to @950 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @950 to @896 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @896 to @900 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @900 to @894 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @894 to @898 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @898 to @863 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @863 to @860 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @860 to @859 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @861 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @864 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @864 to @942 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @942 to @971 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @971 to @969 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @969 to @978 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @912 to @915 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @906 to @950 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @950 to @896 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @896 to @900 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @900 to @894 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @894 to @898 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @898 to @863 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @863 to @860 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @860 to @859 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @861 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @864 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @864 to @942 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @942 to @971 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @971 to @969 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @969 to @978 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @978 to @941 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @941 to @924 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @924 to @921 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@980",
+      "from": "@923",
       "to": "@935",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @914 to @917 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @908 to @952 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @952 to @898 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @898 to @902 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @902 to @896 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @896 to @900 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @900 to @865 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @865 to @862 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @862 to @861 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @863 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @866 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @866 to @944 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @944 to @973 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @973 to @971 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @971 to @980 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @914 to @917 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @908 to @952 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @952 to @898 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @898 to @902 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @902 to @896 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @896 to @900 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @900 to @865 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @865 to @862 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @862 to @861 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @863 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @866 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @866 to @944 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @944 to @973 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @973 to @971 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @971 to @980 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @980 to @943 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @943 to @926 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @926 to @923 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@982",
+      "from": "@925",
       "to": "@213",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @916 to @919 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @910 to @954 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @954 to @900 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @900 to @904 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @904 to @898 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @898 to @902 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @902 to @867 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @867 to @864 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @864 to @863 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @865 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @868 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @868 to @946 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @946 to @975 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @975 to @973 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @973 to @982 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @916 to @919 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @910 to @954 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @954 to @900 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @900 to @904 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @904 to @898 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @898 to @902 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @902 to @867 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @867 to @864 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @864 to @863 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @865 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @868 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @868 to @946 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @946 to @975 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @975 to @973 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @973 to @982 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @982 to @945 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @945 to @928 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @928 to @925 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@984",
+      "from": "@927",
       "to": "@215",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @918 to @921 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @912 to @956 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @956 to @902 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @902 to @906 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @906 to @900 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @900 to @904 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @904 to @869 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @869 to @866 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @866 to @865 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @867 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @870 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @870 to @948 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @948 to @977 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @977 to @975 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @975 to @984 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @918 to @921 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @912 to @956 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @956 to @902 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @902 to @906 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @906 to @900 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @900 to @904 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @904 to @869 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @869 to @866 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @866 to @865 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @867 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @870 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @870 to @948 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @948 to @977 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @977 to @975 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @975 to @984 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @984 to @947 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @947 to @930 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @930 to @927 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@986",
+      "from": "@929",
       "to": "@941",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @920 to @923 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @914 to @958 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @958 to @904 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @904 to @908 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @908 to @902 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @902 to @906 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @906 to @871 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @871 to @868 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @868 to @867 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @869 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @872 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @872 to @950 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @950 to @979 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @979 to @977 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @977 to @986 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @920 to @923 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @914 to @958 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @958 to @904 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @904 to @908 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @908 to @902 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @902 to @906 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @906 to @871 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @871 to @868 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @868 to @867 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @869 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @872 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @872 to @950 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @950 to @979 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @979 to @977 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @977 to @986 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @986 to @949 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @949 to @932 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @932 to @929 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@988",
+      "from": "@931",
       "to": "@216",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @922 to @925 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @916 to @960 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @960 to @906 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @906 to @910 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @910 to @904 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @904 to @908 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @908 to @873 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @873 to @870 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @870 to @869 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @871 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @874 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @874 to @952 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @952 to @981 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @981 to @979 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @979 to @988 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @922 to @925 when daBtfly_c::State2's launders were cut (#821).; Re-keyed @908..@925 to @899..@916 after the #821 cleanup dropped State7's unused char* view, its goto and State4's constant locals (nine fewer compiler-numbered labels ahead of __sinit). Re-keyed from @916 to @960 when the sin/cos reads moved to nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @960 to @906 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @906 to @910 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @910 to @904 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @904 to @908 when daBtfly_c's home position became a Vector3 member (mHomePos) (measured from the compiled object). Re-keyed from @908 to @873 when the AngleTriple block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @873 to @870 when mFlutterPhase became a u16 and State7 read it through an s16 local (#821 r82) (measured from the compiled object). Re-keyed from @870 to @869 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @871 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @874 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @874 to @952 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @952 to @981 when math/CalcLib.h replaced the local Vec3_Asr and Vec3_* externs and Vec3_Asr's result became a Vector3 local (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @981 to @979 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @979 to @988 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @988 to @951 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @951 to @934 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @934 to @931 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

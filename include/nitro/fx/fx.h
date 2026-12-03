@@ -41,23 +41,23 @@ typedef struct VecFx16 {
     fx16 x, y, z;
 } VecFx16;
 
-/* NitroSDK's MtxFx43: a 4x3 fixed-point matrix, row by row. The same 12
- * words as include/private/mtx43.h's Mtx43, a distinct type. */
-typedef struct MtxFx43 {
-    fx32 m[4][3];
-} MtxFx43;
-
-/* NitroSDK's MtxFx33: a 3x3 fixed-point matrix, row by row. The same nine
- * words as include/math/Matrix.h's Matrix3x3, a distinct type. */
-typedef struct MtxFx33 {
-    fx32 m[3][3];
-} MtxFx33;
+/* NitroSDK's MtxFx43 and MtxFx33: the 4x3 and 3x3 fixed-point matrices,
+ * row by row. Each is one type with the game's Matrix4x3 and Matrix3x3,
+ * defined in math/Matrix.h under the game's names because the game's mangled
+ * symbols carry them (issue #5894). The SDK's MTX_ and G3_ routines take the
+ * game's matrices with no cast or overload, and Matrix4x3 keeps the SDK's
+ * member spellings, a[] flat and m[row][column]. */
+typedef union Matrix4x3 MtxFx43;
+typedef union Matrix3x3 MtxFx33;
 
 /* NitroSDK's MtxFx44: a 4x4 fixed-point matrix, row by row, the shape of
  * the projection and texture matrices the geometry engine loads. */
 typedef struct MtxFx44 {
     fx32 m[4][4];
 } MtxFx44;
+typedef char MtxFx44_size_must_be_0x40[
+    sizeof(MtxFx44) == 0x40 ? 1 : -1
+];
 
 #define FX32_SHIFT 12
 #define FX32_ONE   ((fx32)0x00001000L)

@@ -73,6 +73,7 @@ enum daPicGate_c_AssetId {
 #include "math/Approach.h"
 #include "math/MtxStack.h"
 #include "SaveBlock.h"
+#include "nitro/gx/g3imm.h"
 #include "nitro/gx/g3imm_cmd.h"
 #include "nitro/gx/g3imm_light.h"
 #include "math/CalcLib.h"
@@ -97,7 +98,6 @@ extern "C" {
 extern Matrix4x3 gViewMtx;
 /* Rows for widths 3, 4, 5, 6, 7, 8 and 16: 13, 14, 16, 20, 20, 25, 30. */
 extern const u8 sGridRows[8] = {13, 14, 16, 20, 20, 25, 30, 0};
-extern void G3_LoadMtx43(void *mtx);
 extern const daPicGate_c::WaveParams sDefaultWave = {0x3a000, 0x1111, 0x16c000, 0x384000, 0x64};
 }
 extern int IsStarCollectedInLevel(signed char levelID, int starID);
@@ -391,9 +391,12 @@ extern SharedFilePtr *const data_ov080_0212775c[19] = {
 };
 
 /* The flat texcoord matrix G3_LoadTexMtxEnv installs for the gate mesh. */
-extern const int data_ov080_0212771c[16] = {
-    0x00040000, 0, 0, 0, 0, 0xfffc0000, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0x1000,
-};
+extern const MtxFx44 data_ov080_0212771c = {{
+    {0x00040000, 0, 0, 0},
+    {0, 0xfffc0000, 0, 0},
+    {0, 0, 0x1000, 0},
+    {0, 0, 0, 0x1000},
+}};
 
 /* One wave row per picture shape, selected by the low bits of param1. */
 extern const daPicGate_c::WaveParams data_ov080_021277a8[7] = {

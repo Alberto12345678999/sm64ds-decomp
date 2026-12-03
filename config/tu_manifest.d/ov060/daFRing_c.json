@@ -30,7 +30,7 @@
     {
       "name": ".data.ov060Tail",
       "input_section": ".data",
-      "start": "0x0211ab20",
+      "start": "0x0211ab08",
       "end": "0x0211ab30"
     },
     {
@@ -91,6 +91,18 @@
     }
   ],
   "data": [
+    {
+      "symbol": "_ZTS9daFRing_c",
+      "address": "0x0211ab08",
+      "size": "0xb",
+      "evidence": "RTTI name string 9daFRing_c"
+    },
+    {
+      "symbol": "_ZTI9daFRing_c",
+      "address": "0x0211ab14",
+      "size": "0xc",
+      "evidence": "single-inheritance RTTI record; base is dActor_c"
+    },
     {
       "symbol": "data_ov060_0211ab20",
       "address": "0x0211ab20",
@@ -232,7 +244,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -265,7 +277,7 @@
         },
         {
           "section": ".data.ov060Tail",
-          "start": "0x0211ab20",
+          "start": "0x0211ab08",
           "end": "0x0211ab30",
           "differingBytes": 0,
           "firstDiff": null
@@ -279,7 +291,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 15
+          "LICENSED": 19
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -290,74 +302,110 @@
           {
             "section": ".init",
             "original": [
-              44
+              46
             ],
             "desired": [
-              44
+              46
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              42
+              44
             ],
             "desired": [
-              42
+              44
+            ]
+          },
+          {
+            "section": ".data.ov060Tail",
+            "original": [
+              5,
+              32,
+              33
+            ],
+            "desired": [
+              32,
+              33,
+              5
             ]
           },
           {
             "section": ".bss",
             "original": [
-              20,
               21,
               22,
               23,
               24,
-              25
+              25,
+              26,
+              27
             ],
             "desired": [
-              23,
-              25,
-              21,
               24,
+              26,
               22,
-              20
+              25,
+              23,
+              21,
+              27
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".bss",
+              "section": ".data.ov060Tail",
               "original": [
-                20,
-                21,
-                22,
-                23,
-                24,
-                25
+                5,
+                32,
+                33
               ],
               "desired": [
-                23,
-                25,
-                21,
-                24,
-                22,
-                20
+                32,
+                33,
+                5
               ],
               "slots": [
-                20,
+                5,
+                32,
+                33
+              ]
+            },
+            {
+              "section": ".bss",
+              "original": [
                 21,
                 22,
                 23,
                 24,
-                25
+                25,
+                26,
+                27
+              ],
+              "desired": [
+                24,
+                26,
+                22,
+                25,
+                23,
+                21,
+                27
+              ],
+              "slots": [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
               ]
             }
           ],
-          "symbolIndices": 6,
+          "symbolIndices": 10,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 1,
           "error": null
         },
         "errors": null
@@ -387,20 +435,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
       "reason": "Render's local Vector3 (the half-scale passed to the second ring) re-emits the empty ~Vector3. arm9:0x020072c0 in src/_ZN7Vector3D1Ev.cpp already owns that 4-byte body."
-    },
-    {
-      "symbol": "_ZTS9daFRing_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov060",
-      "canonical_address": "0x0211ab08",
-      "reason": "Key function emits the type name. Text-only; home is ov060:0x0211ab08."
-    },
-    {
-      "symbol": "_ZTI9daFRing_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov060",
-      "canonical_address": "0x0211ab14",
-      "reason": "Key function emits the typeinfo. Text-only; home is ov060:0x0211ab14."
     },
     {
       "symbol": "_ZTV9daFRing_c",
@@ -663,23 +697,53 @@
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211a428"
+    },
+    {
+      "section": ".data.ov060Tail",
+      "source": "0x0211ab14",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data.ov060Tail",
+      "source": "0x0211ab18",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS9daFRing_c",
+      "addend": 0,
+      "target_module": "ov060",
+      "target_address": "0x0211ab08"
+    },
+    {
+      "section": ".data.ov060Tail",
+      "source": "0x0211ab1c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI8dActor_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208e390"
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@605",
+      "from": "@548",
       "to": "@543",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @540 per TU and ov080 daPicGate_c (on main) also defines a global @540, so the scratch link collides Re-keyed from @602 to @548 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @546 to @583 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @583 to @595 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @595 to @600 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @600 to @602 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @602 to @599 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @599 to @605 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @540 per TU and ov080 daPicGate_c (on main) also defines a global @540, so the scratch link collides Re-keyed from @602 to @548 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @546 to @583 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @583 to @595 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @595 to @600 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @600 to @602 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @602 to @599 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @599 to @605 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @605 to @568 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @568 to @551 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @551 to @548 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@607",
+      "from": "@550",
       "to": "@130",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @542 per TU and ov080 daPicGate_c (on main) also defines a global @542, so the scratch link collides; the first target @557 collides with ov064 daObjFl_Amilift_c's global @557 on main, so it lands on @130 Re-keyed from @604 to @550 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @548 to @585 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @585 to @597 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @597 to @602 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @602 to @604 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @604 to @601 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @601 to @607 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @542 per TU and ov080 daPicGate_c (on main) also defines a global @542, so the scratch link collides; the first target @557 collides with ov064 daObjFl_Amilift_c's global @557 on main, so it lands on @130 Re-keyed from @604 to @550 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @548 to @585 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @585 to @597 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @597 to @602 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @602 to @604 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @604 to @601 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @601 to @607 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @607 to @570 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @570 to @553 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @553 to @550 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@606",
+      "from": "@549",
       "to": "@541",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @556 now; licensed under the existing pin @541 Re-keyed from @603 to @549 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @547 to @584 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @584 to @596 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @596 to @601 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @601 to @603 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @603 to @600 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @600 to @606 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @556 now; licensed under the existing pin @541 Re-keyed from @603 to @549 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @547 to @584 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @584 to @596 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @596 to @601 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @601 to @603 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @603 to @600 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @600 to @606 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @606 to @569 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @569 to @552 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @552 to @549 when the SDK matrix routines moved to their SDK headers with unnamed parameters (MTX_Concat43 left math/MtxStack.h; #5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }
